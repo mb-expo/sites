@@ -170,6 +170,14 @@
       aria-labelledby="hero-heading"
       class="bg-white rounded-3xl border border-ivory-200 p-6 sm:p-7 shadow-sm mb-6"
     >
+      <img
+        src="images/4c1f362a-34ce-4293-8d32-1c8eef884372.JPG"
+        alt="Guesthouse courtyard surrounded by tropical greenery"
+        data-i18n-alt="heroPhotoAlt"
+        fetchpriority="high"
+        class="-mx-6 -mt-6 sm:-mx-7 sm:-mt-7 mb-5 w-[calc(100%+3rem)] sm:w-[calc(100%+3.5rem)] h-48 sm:h-56 object-cover rounded-t-3xl"
+      />
+
       <div class="inline-flex items-center gap-1.5 bg-sandgold-100 text-sandgold-600 border border-sandgold-200 rounded-full px-3 py-1 text-xs font-bold mb-3.5">
         <span aria-hidden="true">📍</span>
         <span data-i18n="locationPill">Avépozo – Lomé, Togo • Near the Beach</span>
@@ -291,6 +299,78 @@
             </p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GUESTHOUSE PHOTO GALLERY
+         =================================================================== -->
+    <section aria-labelledby="gallery-heading" class="mb-6">
+      <div class="mb-3 px-1">
+        <h2 id="gallery-heading" class="font-display font-bold text-base sm:text-lg text-navy-900" data-i18n="galleryHeading">
+          Take a Look Inside
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5" data-i18n="gallerySubheading">
+          Rooms and spaces at J &amp; J Guesthouse
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <figure class="bg-white rounded-2xl border border-ivory-200 shadow-sm overflow-hidden">
+          <img
+            src="images/466ca3ce-793f-4f56-b402-cd563958436f.JPG"
+            alt="Guest room with a double bed and air conditioning"
+            data-i18n-alt="galleryRoomAlt"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[4/3] object-cover"
+          />
+          <figcaption class="px-3 py-2 text-[11px] font-medium text-navy-900" data-i18n="galleryRoomCaption">
+            A comfortable guest room
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl border border-ivory-200 shadow-sm overflow-hidden">
+          <img
+            src="images/26b4da0a-3cd0-4547-b683-ed769ab7efd1.JPG"
+            alt="Guesthouse exterior among palm trees"
+            data-i18n-alt="galleryExteriorAlt"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[4/3] object-cover"
+          />
+          <figcaption class="px-3 py-2 text-[11px] font-medium text-navy-900" data-i18n="galleryExteriorCaption">
+            The guesthouse exterior
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl border border-ivory-200 shadow-sm overflow-hidden">
+          <img
+            src="images/b1014735-f12a-4781-a5a9-72a66c72e867.JPG"
+            alt="Covered outdoor area at the guesthouse"
+            data-i18n-alt="galleryOutdoorAlt"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[4/3] object-cover"
+          />
+          <figcaption class="px-3 py-2 text-[11px] font-medium text-navy-900" data-i18n="galleryOutdoorCaption">
+            A covered outdoor space
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl border border-ivory-200 shadow-sm overflow-hidden">
+          <img
+            src="images/128fe2b3-4740-457a-8cb7-dc8eac5cb51c.JPG"
+            alt="Private tiled bathroom with a washbasin"
+            data-i18n-alt="galleryBathroomAlt"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[4/3] object-cover"
+          />
+          <figcaption class="px-3 py-2 text-[11px] font-medium text-navy-900" data-i18n="galleryBathroomCaption">
+            A private tiled bathroom
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -756,10 +836,21 @@
         locationPill: "Avépozo – Lomé, Togo • Near the Beach",
         heroTagline:
           "Modern, clean, and comfortable rooms in Avépozo – Lomé. Enjoy refreshing ocean breezes, air conditioning, free Wi-Fi, secure parking, and airport pick-up.",
+        heroPhotoAlt: "Guesthouse courtyard surrounded by tropical greenery",
         ctaBookStay: "Book Your Stay / Calculate Rates",
         ctaWhatsApp: "WhatsApp",
         ctaCall: "Call",
         ctaMap: "Avépozo – Lomé Map",
+        galleryHeading: "Take a Look Inside",
+        gallerySubheading: "Rooms and spaces at J & J Guesthouse",
+        galleryRoomAlt: "Guest room with a double bed and air conditioning",
+        galleryRoomCaption: "A comfortable guest room",
+        galleryExteriorAlt: "Guesthouse exterior among palm trees",
+        galleryExteriorCaption: "The guesthouse exterior",
+        galleryOutdoorAlt: "Covered outdoor area at the guesthouse",
+        galleryOutdoorCaption: "A covered outdoor space",
+        galleryBathroomAlt: "Private tiled bathroom with a washbasin",
+        galleryBathroomCaption: "A private tiled bathroom",
         amenitiesHeading: "Guest Amenities & Services",
         amenitiesBadge: "Coastal Comfort",
         amAcTitle: "Air Conditioning",
@@ -819,10 +910,21 @@
         locationPill: "Avépozo – Lomé, Togo • Proche de la Plage",
         heroTagline:
           "Chambres modernes, propres et confortables à Avépozo – Lomé. Profitez de la brise marine, de la climatisation, du Wi-Fi gratuit, d'un parking sécurisé et d'une navette aéroport.",
+        heroPhotoAlt: "Cour intérieure de la maison d'hôtes entourée de verdure tropicale",
         ctaBookStay: "Réserver / Calculer le Séjour",
         ctaWhatsApp: "WhatsApp",
         ctaCall: "Appeler",
         ctaMap: "Carte Avépozo – Lomé",
+        galleryHeading: "Découvrez la maison d'hôtes",
+        gallerySubheading: "Chambres et espaces de J & J Guesthouse",
+        galleryRoomAlt: "Chambre avec lit double et climatisation",
+        galleryRoomCaption: "Une chambre confortable",
+        galleryExteriorAlt: "Extérieur de la maison d'hôtes parmi les palmiers",
+        galleryExteriorCaption: "La façade de la maison d'hôtes",
+        galleryOutdoorAlt: "Espace extérieur couvert de la maison d'hôtes",
+        galleryOutdoorCaption: "Un espace extérieur couvert",
+        galleryBathroomAlt: "Salle de bain privée carrelée avec lavabo",
+        galleryBathroomCaption: "Une salle de bain privée carrelée",
         amenitiesHeading: "Équipements & Services",
         amenitiesBadge: "Confort Côtier",
         amAcTitle: "Climatisation",
@@ -1301,6 +1403,12 @@
         const key = el.getAttribute("data-i18n");
         if (t[key]) {
           el.textContent = t[key];
+        }
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-alt");
+        if (t[key]) {
+          el.setAttribute("alt", t[key]);
         }
       });
 
