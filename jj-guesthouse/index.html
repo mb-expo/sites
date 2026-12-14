@@ -314,7 +314,7 @@
     <!-- ===================================================================
          GUESTHOUSE PHOTO GALLERY
          =================================================================== -->
-    <section id="photo-gallery" aria-labelledby="gallery-heading" class="mb-6 scroll-mt-6">
+    <section id="photo-gallery" aria-labelledby="gallery-heading" aria-hidden="true" class="hidden mb-6 scroll-mt-6">
       <div class="mb-3 px-1">
         <h2 id="gallery-heading" class="font-display font-bold text-base sm:text-lg text-navy-900" data-i18n="galleryHeading">
           Take a Look Inside
@@ -1591,6 +1591,10 @@
     }
 
     function showAllPhotos() {
+      const gallery = document.getElementById("photo-gallery");
+      gallery.classList.remove("hidden");
+      gallery.setAttribute("aria-hidden", "false");
+
       document.querySelectorAll(".gallery-extra").forEach((photo) => {
         photo.classList.remove("hidden");
       });
