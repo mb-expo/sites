@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Séjour à Lomé — Villa Yovokomé (Kpogan)</title>
+  <meta name="description" content="Réservation directe de la Villa Yovokomé à Kpogan, Lomé (3 chambres, Salon VIP, Cuisine moderne, Terrasse, Paillote & BBQ). Réservez sur WhatsApp sans frais Airbnb." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#0c4a6e',
+              900: '#0a334d',
+              950: '#062033',
+            },
+            sand: {
+              100: '#faf4e6',
+              200: '#f3e5c3',
+              300: '#e8cd8e',
+              400: '#dbb35c',
+              500: '#c9973b',
+            },
+            palm: {
+              500: '#16a34a',
+              600: '#15803d',
+              700: '#166534',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #062033 0%, #0a334d 28%, #f8fafc 28%, #f8fafc 100%);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-28 sm:pb-10">
+
+  <!-- Main Mobile-First Container -->
+  <div class="max-w-md mx-auto bg-white sm:my-6 sm:rounded-3xl sm:shadow-2xl overflow-hidden border border-slate-200/60">
+
+    <!-- Top Header & FR/EN Language Toggle -->
+    <header class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-ocean-950/90 backdrop-blur-md text-white border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <!-- Simple House Icon / Logo Mark -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sand-300 to-sand-500 text-ocean-950 flex items-center justify-center shadow-inner shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <p class="text-sm font-extrabold tracking-tight">Villa Yovokomé</p>
+          <p class="text-[11px] text-sand-200 font-medium" data-i18n="headerSub">Kpogan, Lomé • Togo</p>
+        </div>
+      </div>
+
+      <!-- Language Toggle Pill -->
+      <div class="flex items-center bg-white/10 rounded-full p-0.5 border border-white/15" role="group" aria-label="Language toggle">
+        <button id="btnLangFr" type="button" onclick="setLanguage('fr')"
+          class="px-2.5 py-1 text-xs font-bold rounded-full bg-white text-ocean-950 shadow-sm transition-all">
+          FR
+        </button>
+        <button id="btnLangEn" type="button" onclick="setLanguage('en')"
+          class="px-2.5 py-1 text-xs font-bold rounded-full text-white/80 hover:text-white transition-all">
+          EN
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-ocean-950 via-ocean-900 to-ocean-800 text-white px-5 pt-6 pb-8">
+      <!-- Subtle decorative glow -->
+      <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-sand-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-0 w-40 h-40 rounded-full bg-sky-400/15 blur-2xl"></div>
+
+      <!-- Location Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-sand-200 mb-4">
+        <svg class="w-3.5 h-3.5 text-sand-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.373-6-10a6 6 0 1112 0c0 4.627-6 10-6 10z"></path>
+          <circle cx="12" cy="11" r="2.5"></circle>
+        </svg>
+        <span data-i18n="locationBadge">200m du goudron • À quelques min de la plage</span>
+      </div>
+
+      <!-- Hero Banner Card with House Icon Mark -->
+      <div class="relative rounded-2xl overflow-hidden border border-white/20 shadow-lg mb-5 bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-950">
+        <div class="aspect-[16/9] w-full flex flex-col items-center justify-center p-5 text-center relative">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sand-200 via-sand-300 to-sand-500 text-ocean-950 flex items-center justify-center shadow-xl border border-white/40 mb-3">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+              <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+            </svg>
+          </div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-sand-200" data-i18n="heroEyebrow">Maison de luxe • 3 Chambres</p>
+          <p class="text-lg sm:text-xl font-extrabold text-white mt-0.5" data-i18n="heroCardTitle">Posez vos valises comme à la maison</p>
+          <div class="mt-2.5 flex items-center gap-2 text-[11px] font-medium text-sky-100/90">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15">Séjour à Lomé</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-palm-600/80 border border-palm-500/40 text-white" data-i18n="directSaveBadge">−15% sans frais Airbnb</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Headline & Subtitle -->
+      <h1 class="text-2xl font-extrabold tracking-tight leading-snug" data-i18n="heroTitle">
+        Votre séjour privé à Kpogan, Lomé
+      </h1>
+      <p class="text-sm text-sky-100/90 mt-2 leading-relaxed" data-i18n="heroDesc">
+        Réservez directement avec le propriétaire sur WhatsApp pour profiter du meilleur tarif garanti (0% commission plateforme) et d'un accueil personnalisé.
+      </p>
+
+      <!-- Primary CTA Buttons -->
+      <div class="grid grid-cols-1 gap-2.5 mt-5">
+        <a href="#booking"
+          class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-palm-600 to-palm-500 hover:from-palm-700 hover:to-palm-600 text-white font-bold text-sm text-center shadow-lg shadow-palm-900/30 flex items-center justify-center gap-2 transition-transform active:scale-[0.98]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          <span data-i18n="heroBookCta">Calculer mon séjour (2 nuits+) sur WhatsApp</span>
+        </a>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="#video-tour"
+            class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs text-center flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 text-sand-300 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            <span data-i18n="heroVideoBtn">Visite vidéo</span>
+          </a>
+          <a href="#contacts"
+            class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs text-center flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 text-sky-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+            </svg>
+            <span data-i18n="heroContactBtn">Contacts directs</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Body -->
+    <main class="px-4 py-6 space-y-6 bg-slate-50">
+
+      <!-- Video Tour Card Section -->
+      <section id="video-tour" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 scroll-mt-20">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-ocean-700 bg-ocean-50 px-2.5 py-0.5 rounded-full">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+              <span data-i18n="videoBadge">Visite guidée • 2m58</span>
+            </span>
+            <h2 class="text-base font-extrabold text-slate-900 mt-1.5" data-i18n="videoTitle">Découvrez la maison en vidéo</h2>
+            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed" data-i18n="videoSub">
+              Salon VIP, cuisine moderne, suite parentale, terrasses, garage et paillote BBQ à l'étage.
+            </p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-ocean-900 text-sand-300 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Video Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3.5">
+          <button type="button" onclick="toggleVideoPlayer()" id="btnToggleVideo"
+            class="w-full py-2.5 px-3 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+            <svg class="w-4 h-4 text-sand-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+            <span id="btnToggleVideoLabel" data-i18n="videoPlayBtn">Regarder la vidéo ici</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <a id="externalVideoLink" href="#" target="_blank" rel="noopener noreferrer"
+              class="py-2.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1 transition text-center">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+              <span data-i18n="videoOpenBtn">Ouvrir</span>
+            </a>
+            <button type="button" onclick="copyVideoLink()"
+              class="py-2.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              <span data-i18n="videoCopyBtn">Copier</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toggleable Inline Video Player -->
+        <div id="inlineVideoContainer" class="hidden mt-3.5 rounded-xl overflow-hidden bg-slate-950 border border-slate-200">
+          <video id="villaVideoPlayer" class="w-full aspect-video bg-black" controls playsinline preload="metadata">
+            <source id="villaVideoSource" src="" type="video/mp4" />
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+          <div id="videoFallbackNotice" class="hidden p-3.5 text-xs text-amber-900 bg-amber-50 border-t border-amber-200 leading-relaxed">
+            <p class="font-bold" data-i18n="videoFallbackTitle">Vidéo locale non détectée dans cet aperçu</p>
+            <p class="mt-0.5 text-amber-800" data-i18n="videoFallbackDesc">
+              Hébergez votre fichier MP4 sur Netlify, YouTube ou Google Drive puis remplacez la constante <code class="bg-amber-100 px-1 rounded">VIDEO_TOUR_URL</code> dans le code.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Villa Amenities Grid -->
+      <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-2 h-5 rounded-full bg-sand-400"></span>
+          <span data-i18n="amenitiesTitle">Atouts & Équipements</span>
+        </h2>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
+            <span class="text-base leading-none">🛏️</span>
+            <div>
+              <p class="font-bold text-slate-900" data-i18n="am1Title">3 Chambres</p>
+              <p class="text-slate-500 mt-0.5" data-i18n="am1Sub">Suite parentale + 2 ch.</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
+            <span class="text-base leading-none">🛋️</span>
+            <div>
+              <p class="font-bold text-slate-900" data-i18n="am2Title">Salon VIP</p>
+              <p class="text-slate-500 mt-0.5" data-i18n="am2Sub">TV écran plat & salle à manger</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
+            <span class="text-base leading-none">🍳</span>
+            <div>
+              <p class="font-bold text-slate-900" data-i18n="am3Title">Cuisine moderne</p>
+              <p class="text-slate-500 mt-0.5" data-i18n="am3Sub">Îlot central, four, frigo</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
+            <span class="text-base leading-none">🚿</span>
+            <div>
+              <p class="font-bold text-slate-900" data-i18n="am4Title">2 Salles de bain</p>
+              <p class="text-slate-500 mt-0.5" data-i18n="am4Sub">1 privée + 1 partagée</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
+            <span class="text-base leading-none">❄️</span>
+            <div>
+              <p class="font-bold text-slate-900" data-i18n="am5Title">Clim & Solaire</p>
+              <p class="text-slate-500 mt-0.5" data-i18n="am5Sub">Ventilos & lampes solaires</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
+            <span class="text-base leading-none">🚗</span>
+            <div>
+              <p class="font-bold text-slate-900" data-i18n="am6Title">Vaste garage</p>
+              <p class="text-slate-500 mt-0.5" data-i18n="am6Sub">Terrasses avant & arrière</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
+            <span class="text-base leading-none">📶</span>
+            <div>
+              <p class="font-bold text-slate-900" data-i18n="am7Title">Wi-Fi gratuit</p>
+              <p class="text-slate-500 mt-0.5" data-i18n="am7Sub">Fibre Canalbox incluse</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
+            <span class="text-base leading-none">📹</span>
+            <div>
+              <p class="font-bold text-slate-900" data-i18n="am8Title">Sécurisé 24/7</p>
+              <p class="text-slate-500 mt-0.5" data-i18n="am8Sub">Caméras & clôture</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Paillote + BBQ Callout -->
+        <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center gap-3">
+          <span class="text-xl shrink-0">🔥</span>
+          <div class="text-xs">
+            <p class="font-bold text-amber-950" data-i18n="pailloteHighlightTitle">Option : Paillote à l'étage + Barbecue</p>
+            <p class="text-amber-800 mt-0.5" data-i18n="pailloteHighlightSub">Parfait pour vos soirées grillades en famille ou entre amis.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 2-Night WhatsApp Quote Calculator -->
+      <section id="booking" class="bg-white rounded-2xl p-4 shadow-md border border-ocean-100 scroll-mt-20">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900" data-i18n="calcTitle">Demande de réservation directe</h2>
+            <p class="text-xs text-slate-500" data-i18n="calcSub">Pré-remplit votre message WhatsApp • Réponse rapide</p>
+          </div>
+          <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-palm-50 text-palm-700 border border-palm-200 shrink-0" data-i18n="zeroFeePill">0% frais OTA</span>
+        </div>
+
+        <form onsubmit="event.preventDefault(); sendWhatsAppBooking();" class="space-y-3.5 text-sm">
+          <!-- Check-in & Check-out Dates -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="checkinDate" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblCheckin">Arrivée</label>
+              <input type="date" id="checkinDate" required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none text-xs font-medium" />
+            </div>
+            <div>
+              <label for="checkoutDate" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblCheckout">Départ</label>
+              <input type="date" id="checkoutDate" required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none text-xs font-medium" />
+            </div>
+          </div>
+
+          <!-- Nights Badge Summary -->
+          <div id="nightsSummary" class="px-3 py-2 rounded-xl bg-ocean-50 border border-ocean-100 text-xs font-semibold text-ocean-900 flex items-center justify-between">
+            <span data-i18n="lblDuration">Durée estimée :</span>
+            <span id="nightsCountLabel" class="font-extrabold">2 nuits</span>
+          </div>
+
+          <!-- Guests & Payment Preference -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="guestCount" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblGuests">Voyageurs</label>
+              <select id="guestCount"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-ocean-500 outline-none text-xs font-medium">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </div>
+            <div>
+              <label for="paymentMethod" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblPayment">Paiement préféré</label>
+              <select id="paymentMethod"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-ocean-500 outline-none text-xs font-medium">
+                <option value="mobile_money" data-i18n="payMobileMoney">Mixx by Yas / Flooz</option>
+                <option value="card_diaspora" data-i18n="payDiaspora">Carte / PayPal / Apple Cash / Zelle</option>
+                <option value="cash" data-i18n="payCash">Espèces à l'arrivée</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Optional Add-ons -->
+          <div class="space-y-2 pt-0.5">
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100/70 transition">
+              <input type="checkbox" id="pailloteToggle" class="mt-0.5 w-4 h-4 rounded text-ocean-600 focus:ring-ocean-500 border-slate-300" />
+              <div class="text-xs leading-snug">
+                <p class="font-bold text-slate-800" data-i18n="optPailloteTitle">Ajouter la Paillote à l'étage + BBQ</p>
+                <p class="text-slate-500" data-i18n="optPailloteSub">Option idéale pour le week-end (tarif sur devis)</p>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-slate-50 transition">
+              <input type="checkbox" id="includeVideoInQuote" checked class="w-4 h-4 rounded text-ocean-600 focus:ring-ocean-500 border-slate-300" />
+              <span class="text-xs font-medium text-slate-700" data-i18n="optIncludeVideo">Inclure le lien de la visite vidéo dans mon message</span>
+            </label>
+          </div>
+
+          <!-- Submit to WhatsApp -->
+          <button type="submit"
+            class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-palm-600 to-palm-500 hover:from-palm-700 hover:to-palm-600 text-white font-extrabold text-sm shadow-lg shadow-palm-600/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span data-i18n="btnSendWa">Vérifier la disponibilité sur WhatsApp</span>
+          </button>
+
+          <p class="text-[11px] text-center text-slate-500 leading-relaxed" data-i18n="waDisclaimer">
+            Acompte de 50% pour bloquer vos dates • Caution remboursable à l'arrivée.
+          </p>
+        </form>
+      </section>
+
+      <!-- Direct Link-in-Bio Contacts -->
+      <section id="contacts" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 scroll-mt-20">
+        <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-2 h-5 rounded-full bg-ocean-600"></span>
+          <span data-i18n="contactsTitle">Contacts directs & Localisation</span>
+        </h2>
+
+        <div class="space-y-2.5">
+          <!-- Phone 1 -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500" data-i18n="contactPrimary">Ligne principale (WhatsApp & Appel)</p>
+              <p class="text-sm font-extrabold text-slate-900">+228 91 05 82 99</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="copyText('+22891058299', 'copyPhoneToast')"
+                class="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" title="Copy number" aria-label="Copy +228 91 05 82 99">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+              </button>
+              <a href="tel:+22891058299" class="p-2 rounded-lg bg-ocean-600 text-white hover:bg-ocean-700" title="Call" aria-label="Call +228 91 05 82 99">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Phone 2 -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500" data-i18n="contactSecondary">Ligne secondaire (WhatsApp & Appel)</p>
+              <p class="text-sm font-extrabold text-slate-900">+228 91 23 98 77</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="copyText('+22891239877', 'copyPhoneToast')"
+                class="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" title="Copy number" aria-label="Copy +228 91 23 98 77">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+              </button>
+              <a href="tel:+22891239877" class="p-2 rounded-lg bg-ocean-600 text-white hover:bg-ocean-700" title="Call" aria-label="Call +228 91 23 98 77">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Google Maps & Share Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <a href="https://www.google.com/maps/search/?api=1&query=Yovokome+Kpogan+Lome+Togo" target="_blank" rel="noopener noreferrer"
+              class="py-2.5 px-3 rounded-xl bg-ocean-50 hover:bg-ocean-100 border border-ocean-200 text-ocean-900 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-ocean-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.373-6-10a6 6 0 1112 0c0 4.627-6 10-6 10z"></path>
+                <circle cx="12" cy="11" r="2.5"></circle>
+              </svg>
+              <span data-i18n="btnMaps">Google Maps</span>
+            </a>
+            <button type="button" onclick="sharePage()"
+              class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+              </svg>
+              <span data-i18n="btnShare">Partager le lien</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center text-xs text-slate-400 pt-1 pb-2">
+        <p class="font-semibold text-slate-500">Séjour à Lomé — Villa Yovokomé</p>
+        <p class="mt-0.5" data-i18n="footerNote">Kpogan, Lomé, Togo • Réservation directe sécurisée</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Sticky Mobile Bottom Booking Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+      <div class="leading-tight">
+        <p class="text-[11px] font-bold text-palm-700 uppercase tracking-wide" data-i18n="stickyTag">Direct • 0% frais</p>
+        <p class="text-xs font-extrabold text-slate-900" id="stickyNightsLabel">2 nuits • Villa 3 ch.</p>
+      </div>
+      <a href="#booking"
+        class="px-4 py-2.5 rounded-xl bg-palm-600 hover:bg-palm-700 text-white text-xs font-bold shadow-md transition active:scale-95 shrink-0"
+        data-i18n="stickyCta">
+        Réserver sur WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied!
+  </div>
+
+  <script>
+    // Single configurable video URL (swap in hosted MP4, YouTube, or Google Drive link)
+    const VIDEO_TOUR_URL = './6BE057C3-B6D0-4C9A-8D7D-B4009F58E42F_MAISON A KPOGAN (2).mp4';
+
+    // Application State
+    let currentLang = 'fr';
+    let primaryWhatsApp = '22891058299';
+
+    // Translations Dictionary (FR / EN)
+    const i18n = {
+      fr: {
+        headerSub: 'Kpogan, Lomé • Togo',
+        locationBadge: '200m du goudron • À quelques min de la plage',
+        heroEyebrow: 'Maison de luxe • 3 Chambres',
+        heroCardTitle: 'Posez vos valises comme à la maison',
+        directSaveBadge: '−15% sans frais Airbnb',
+        heroTitle: 'Votre séjour privé à Kpogan, Lomé',
+        heroDesc: "Réservez directement avec le propriétaire sur WhatsApp pour profiter du meilleur tarif garanti (0% commission plateforme) et d'un accueil personnalisé.",
+        heroBookCta: 'Calculer mon séjour (2 nuits+) sur WhatsApp',
+        heroVideoBtn: 'Visite vidéo',
+        heroContactBtn: 'Contacts directs',
+        videoBadge: 'Visite guidée • 2m58',
+        videoTitle: 'Découvrez la maison en vidéo',
+        videoSub: "Salon VIP, cuisine moderne, suite parentale, terrasses, garage et paillote BBQ à l'étage.",
+        videoPlayBtn: 'Regarder la vidéo ici',
+        videoHideBtn: 'Masquer la vidéo',
+        videoOpenBtn: 'Ouvrir',
+        videoCopyBtn: 'Copier',
+        videoFallbackTitle: 'Vidéo locale non détectée dans cet aperçu',
+        videoFallbackDesc: 'Hébergez votre fichier MP4 sur Netlify, YouTube ou Google Drive puis remplacez VIDEO_TOUR_URL dans le code.',
+        amenitiesTitle: 'Atouts & Équipements',
+        am1Title: '3 Chambres',
+        am1Sub: 'Suite parentale + 2 ch.',
+        am2Title: 'Salon VIP',
+        am2Sub: 'TV écran plat & salle à manger',
+        am3Title: 'Cuisine moderne',
+        am3Sub: 'Îlot central, four, frigo',
+        am4Title: '2 Salles de bain',
+        am4Sub: '1 privée + 1 partagée',
+        am5Title: 'Clim & Solaire',
+        am5Sub: 'Ventilos & lampes solaires',
+        am6Title: 'Vaste garage',
+        am6Sub: 'Terrasses avant & arrière',
+        am7Title: 'Wi-Fi gratuit',
+        am7Sub: 'Fibre Canalbox incluse',
+        am8Title: 'Sécurisé 24/7',
+        am8Sub: 'Caméras & clôture',
+        pailloteHighlightTitle: "Option : Paillote à l'étage + Barbecue",
+        pailloteHighlightSub: 'Parfait pour vos soirées grillades en famille ou entre amis.',
+        calcTitle: 'Demande de réservation directe',
+        calcSub: 'Pré-remplit votre message WhatsApp • Réponse rapide',
+        zeroFeePill: '0% frais OTA',
+        lblCheckin: 'Arrivée',
+        lblCheckout: 'Départ',
+        lblDuration: 'Durée estimée :',
+        lblGuests: 'Voyageurs',
+        lblPayment: 'Paiement préféré',
+        payMobileMoney: 'Mixx by Yas / Flooz',
+        payDiaspora: 'Carte / PayPal / Apple Cash / Zelle',
+        payCash: "Espèces à l'arrivée",
+        optPailloteTitle: "Ajouter la Paillote à l'étage + BBQ",
+        optPailloteSub: 'Option idéale pour le week-end (tarif sur devis)',
+        optIncludeVideo: 'Inclure le lien de la visite vidéo dans mon message',
+        btnSendWa: 'Vérifier la disponibilité sur WhatsApp',
+        waDisclaimer: "Acompte de 50% pour bloquer vos dates • Caution remboursable à l'arrivée.",
+        contactsTitle: 'Contacts directs & Localisation',
+        contactPrimary: 'Ligne principale (WhatsApp & Appel)',
+        contactSecondary: 'Ligne secondaire (WhatsApp & Appel)',
+        btnMaps: 'Google Maps',
+        btnShare: 'Partager le lien',
+        footerNote: 'Kpogan, Lomé, Togo • Réservation directe sécurisée',
+        stickyTag: 'Direct • 0% frais',
+        stickyCta: 'Réserver sur WhatsApp',
+        nightSingular: 'nuit',
+        nightPlural: 'nuits',
+        copyPhoneToast: 'Numéro copié !',
+        copyVideoToast: 'Lien vidéo copié !',
+        copyLinkToast: 'Lien de la page copié !',
+      },
+      en: {
+        headerSub: 'Kpogan, Lomé • Togo',
+        locationBadge: '200m from paved road • Minutes to the beach',
+        heroEyebrow: 'Luxury Rental • 3 Bedrooms',
+        heroCardTitle: 'Unpack and feel right at home',
+        directSaveBadge: 'Save 15% vs. Airbnb',
+        heroTitle: 'Your private stay in Kpogan, Lomé',
+        heroDesc: 'Book directly with the host on WhatsApp for the guaranteed best rate (0% platform commission) and personalized check-in.',
+        heroBookCta: 'Calculate my stay (2+ nights) on WhatsApp',
+        heroVideoBtn: 'Video Tour',
+        heroContactBtn: 'Direct Contacts',
+        videoBadge: 'Guided Tour • 2m58',
+        videoTitle: 'Watch the full house tour',
+        videoSub: 'VIP lounge, modern kitchen, master suite, terraces, garage, and rooftop paillote + BBQ.',
+        videoPlayBtn: 'Watch video here',
+        videoHideBtn: 'Hide video',
+        videoOpenBtn: 'Open',
+        videoCopyBtn: 'Copy',
+        videoFallbackTitle: 'Local video file not detected in this preview',
+        videoFallbackDesc: 'Host your MP4 on Netlify, YouTube, or Google Drive and update VIDEO_TOUR_URL in the code.',
+        amenitiesTitle: 'Highlights & Amenities',
+        am1Title: '3 Bedrooms',
+        am1Sub: 'Master suite + 2 bedrooms',
+        am2Title: 'VIP Lounge',
+        am2Sub: 'Smart TV & dining room',
+        am3Title: 'Modern Kitchen',
+        am3Sub: 'Center island, oven, fridge',
+        am4Title: '2 Bathrooms',
+        am4Sub: '1 en-suite + 1 shared',
+        am5Title: 'AC & Solar Backup',
+        am5Sub: 'Rechargeable fans & lamps',
+        am6Title: 'Large Garage',
+        am6Sub: 'Front & rear terraces',
+        am7Title: 'Free Wi-Fi',
+        am7Sub: 'Canalbox fiber included',
+        am8Title: '24/7 Security',
+        am8Sub: 'CCTV cameras & gated wall',
+        pailloteHighlightTitle: 'Optional: 2nd-Floor Paillote + BBQ',
+        pailloteHighlightSub: 'Ideal for family gatherings and weekend cookouts.',
+        calcTitle: 'Direct Booking Request',
+        calcSub: 'Pre-fills your WhatsApp message • Fast reply',
+        zeroFeePill: '0% OTA fees',
+        lblCheckin: 'Check-in',
+        lblCheckout: 'Check-out',
+        lblDuration: 'Estimated stay:',
+        lblGuests: 'Guests',
+        lblPayment: 'Preferred payment',
+        payMobileMoney: 'Mixx by Yas / Flooz',
+        payDiaspora: 'Card / PayPal / Apple Cash / Zelle',
+        payCash: 'Cash on arrival',
+        optPailloteTitle: 'Add 2nd-Floor Paillote + BBQ',
+        optPailloteSub: 'Great weekend upgrade (quoted on WhatsApp)',
+        optIncludeVideo: 'Include the video tour link in my message',
+        btnSendWa: 'Check availability on WhatsApp',
+        waDisclaimer: '50% deposit locks your dates • Refundable security deposit on arrival.',
+        contactsTitle: 'Direct Contacts & Location',
+        contactPrimary: 'Primary line (WhatsApp & Call)',
+        contactSecondary: 'Secondary line (WhatsApp & Call)',
+        btnMaps: 'Google Maps',
+        btnShare: 'Share link',
+        footerNote: 'Kpogan, Lomé, Togo • Secure direct booking',
+        stickyTag: 'Direct • 0% fee',
+        stickyCta: 'Book on WhatsApp',
+        nightSingular: 'night',
+        nightPlural: 'nights',
+        copyPhoneToast: 'Number copied!',
+        copyVideoToast: 'Video link copied!',
+        copyLinkToast: 'Page link copied!',
+      }
+    };
+
+    // Switch Language
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Toggle button active styles
+      const frBtn = document.getElementById('btnLangFr');
+      const enBtn = document.getElementById('btnLangEn');
+      if (lang === 'fr') {
+        frBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-full bg-white text-ocean-950 shadow-sm transition-all';
+        enBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-full text-white/80 hover:text-white transition-all';
+      } else {
+        enBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-full bg-white text-ocean-950 shadow-sm transition-all';
+        frBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-full text-white/80 hover:text-white transition-all';
+      }
+
+      // Translate all [data-i18n] nodes
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Keep toggle button label accurate if player is currently open
+      const container = document.getElementById('inlineVideoContainer');
+      const lbl = document.getElementById('btnToggleVideoLabel');
+      if (container && !container.classList.contains('hidden') && lbl) {
+        lbl.textContent = dict.videoHideBtn;
+      }
+
+      updateBookingQuote();
+    }
+
+    // Default dates to upcoming Friday -> Sunday (2 nights)
+    function initDefaultDates() {
+      const today = new Date();
+      const dayOfWeek = today.getDay(); // 0=Sun ... 5=Fri
+      let daysUntilFriday = (5 - dayOfWeek + 7) % 7;
+      if (daysUntilFriday === 0) daysUntilFriday = 7;
+
+      const friday = new Date(today);
+      friday.setDate(today.getDate() + daysUntilFriday);
+
+      const sunday = new Date(friday);
+      sunday.setDate(friday.getDate() + 2);
+
+      const fmt = (d) => d.toISOString().split('T')[0];
+      document.getElementById('checkinDate').value = fmt(friday);
+      document.getElementById('checkoutDate').value = fmt(sunday);
+    }
+
+    // Calculate nights and update summary labels
+    function getNightsCount() {
+      const inVal = document.getElementById('checkinDate').value;
+      const outVal = document.getElementById('checkoutDate').value;
+      if (!inVal || !outVal) return 2;
+      const start = new Date(inVal);
+      const end = new Date(outVal);
+      const diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+      return diff > 0 ? diff : 1;
+    }
+
+    function updateBookingQuote() {
+      const nights = getNightsCount();
+      const dict = i18n[currentLang];
+      const unit = nights === 1 ? dict.nightSingular : dict.nightPlural;
+      const label = document.getElementById('nightsCountLabel');
+      const sticky = document.getElementById('stickyNightsLabel');
+      if (label) label.textContent = `${nights} ${unit}`;
+      if (sticky) {
+        sticky.textContent = currentLang === 'fr'
+          ? `${nights} ${unit} • Villa 3 ch.`
+          : `${nights} ${unit} • 3-BR Villa`;
+      }
+    }
+
+    // Initialize video tour URL & error fallback
+    function initVideoTour() {
+      const extLink = document.getElementById('externalVideoLink');
+      const srcEl = document.getElementById('villaVideoSource');
+      const videoEl = document.getElementById('villaVideoPlayer');
+      const fallback = document.getElementById('videoFallbackNotice');
+
+      if (extLink) extLink.href = VIDEO_TOUR_URL;
+      if (srcEl) srcEl.src = VIDEO_TOUR_URL;
+
+      if (videoEl) {
+        videoEl.load();
+        videoEl.addEventListener('error', () => {
+          fallback?.classList.remove('hidden');
+        });
+        srcEl?.addEventListener('error', () => {
+          fallback?.classList.remove('hidden');
+        });
+      }
+    }
+
+    // Toggle inline video player
+    function toggleVideoPlayer() {
+      const container = document.getElementById('inlineVideoContainer');
+      const lbl = document.getElementById('btnToggleVideoLabel');
+      const videoEl = document.getElementById('villaVideoPlayer');
+      const dict = i18n[currentLang];
+      if (!container) return;
+
+      const isHidden = container.classList.contains('hidden');
+      if (isHidden) {
+        container.classList.remove('hidden');
+        if (lbl) lbl.textContent = dict.videoHideBtn;
+        videoEl?.play().catch(() => {
+          // Autoplay or missing local file fallback handled gracefully
+        });
+      } else {
+        videoEl?.pause();
+        container.classList.add('hidden');
+        if (lbl) lbl.textContent = dict.videoPlayBtn;
+      }
+    }
+
+    // Copy video link
+    function copyVideoLink() {
+      let fullUrl = VIDEO_TOUR_URL;
+      try {
+        fullUrl = new URL(VIDEO_TOUR_URL, window.location.href).href;
+      } catch (e) {
+        fullUrl = VIDEO_TOUR_URL;
+      }
+      copyText(fullUrl, 'copyVideoToast');
+    }
+
+    // Build pre-filled WhatsApp booking message
+    function sendWhatsAppBooking() {
+      const checkin = document.getElementById('checkinDate').value;
+      const checkout = document.getElementById('checkoutDate').value;
+      const nights = getNightsCount();
+      const guests = document.getElementById('guestCount').value;
+      const paillote = document.getElementById('pailloteToggle').checked;
+      const includeVideo = document.getElementById('includeVideoInQuote').checked;
+      const paymentSelect = document.getElementById('paymentMethod');
+      const paymentText = paymentSelect.options[paymentSelect.selectedIndex].text;
+
+      let msg = '';
+      if (currentLang === 'fr') {
+        msg = `Bonjour ! Je souhaite réserver en direct la *Villa Yovokomé (3 chambres)* à Kpogan, Lomé.\n\n` +
+              `• *Arrivée :* ${checkin}\n` +
+              `• *Départ :* ${checkout} (${nights} ${nights === 1 ? 'nuit' : 'nuits'})\n` +
+              `• *Voyageurs :* ${guests}\n` +
+              `• *Option Paillote + BBQ :* ${paillote ? 'Oui' : 'Non'}\n` +
+              `• *Paiement préféré :* ${paymentText}`;
+        if (includeVideo) {
+          msg += `\n• *Visite vidéo :* ${VIDEO_TOUR_URL}`;
+        }
+        msg += `\n\nMerci de me confirmer la disponibilité et le tarif direct !`;
+      } else {
+        msg = `Hello! I would like to book the *Villa Yovokomé (3 bedrooms)* in Kpogan, Lomé directly.\n\n` +
+              `• *Check-in:* ${checkin}\n` +
+              `• *Check-out:* ${checkout} (${nights} ${nights === 1 ? 'night' : 'nights'})\n` +
+              `• *Guests:* ${guests}\n` +
+              `• *Paillote + BBQ add-on:* ${paillote ? 'Yes' : 'No'}\n` +
+              `• *Preferred payment:* ${paymentText}`;
+        if (includeVideo) {
+          msg += `\n• *Video tour:* ${VIDEO_TOUR_URL}`;
+        }
+        msg += `\n\nPlease confirm availability and the direct rate!`;
+      }
+
+      const waUrl = `https://wa.me/${primaryWhatsApp}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Copy helper using execCommand fallback for iFrames
+    function copyText(text, toastKey) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast(i18n[currentLang][toastKey] || 'Copied!');
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(el);
+    }
+
+    // Share page link
+    function sharePage() {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: 'Séjour à Lomé — Villa Yovokomé',
+          text: currentLang === 'fr'
+            ? 'Villa 3 chambres à Kpogan, Lomé — Réservation directe sur WhatsApp'
+            : '3-Bedroom Villa in Kpogan, Lomé — Book direct on WhatsApp',
+          url: url
+        }).catch(() => {});
+      } else {
+        copyText(url, 'copyLinkToast');
+      }
+    }
+
+    // Toast notification helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
+    }
+
+    // Initialize listeners on load
+    document.addEventListener('DOMContentLoaded', () => {
+      initVideoTour();
+      initDefaultDates();
+      ['checkinDate', 'checkoutDate', 'guestCount', 'pailloteToggle', 'includeVideoInQuote', 'paymentMethod'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('change', updateBookingQuote);
+      });
+      updateBookingQuote();
+    });
+  </script>
+</body>
+</html>
