@@ -213,6 +213,14 @@
 
         <!-- Toggleable Inline Video Player -->
         <div id="inlineVideoContainer" class="hidden mt-3.5 rounded-xl overflow-hidden bg-slate-950 border border-slate-200">
+          <iframe
+            id="villaYouTubePlayer"
+            class="hidden w-full aspect-video bg-black"
+            title="Kpogan villa video tour"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
           <video id="villaVideoPlayer" class="w-full aspect-video bg-black" controls playsinline preload="metadata">
             <source id="villaVideoSource" src="" type="video/mp4" />
             Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
@@ -721,9 +729,19 @@
       const extLink = document.getElementById('externalVideoLink');
       const srcEl = document.getElementById('villaVideoSource');
       const videoEl = document.getElementById('villaVideoPlayer');
+      const youtubeEl = document.getElementById('villaYouTubePlayer');
       const fallback = document.getElementById('videoFallbackNotice');
 
       if (extLink) extLink.href = VIDEO_TOUR_URL;
+
+      const youtubeId = getYouTubeVideoId(VIDEO_TOUR_URL);
+      if (youtubeId && youtubeEl) {
+        youtubeEl.classList.remove('hidden');
+        videoEl?.classList.add('hidden');
+        fallback?.classList.add('hidden');
+        return;
+      }
+
       if (srcEl) srcEl.src = VIDEO_TOUR_URL;
 
       if (videoEl) {
@@ -737,11 +755,26 @@
       }
     }
 
+    function getYouTubeVideoId(videoUrl) {
+      try {
+        const url = new URL(videoUrl, window.location.href);
+        const hostname = url.hostname.replace(/^www\./, '').replace(/^m\./, '');
+        if (hostname === 'youtu.be') return url.pathname.slice(1).split('/')[0] || '';
+        if (hostname !== 'youtube.com' && hostname !== 'youtube-nocookie.com') return '';
+        if (url.pathname === '/watch') return url.searchParams.get('v') || '';
+        const match = url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/);
+        return match ? match[1] : '';
+      } catch {
+        return '';
+      }
+    }
+
     // Toggle inline video player
     function toggleVideoPlayer() {
       const container = document.getElementById('inlineVideoContainer');
       const lbl = document.getElementById('btnToggleVideoLabel');
       const videoEl = document.getElementById('villaVideoPlayer');
+      const youtubeEl = document.getElementById('villaYouTubePlayer');
       const dict = i18n[currentLang];
       if (!container) return;
 
@@ -749,11 +782,16 @@
       if (isHidden) {
         container.classList.remove('hidden');
         if (lbl) lbl.textContent = dict.videoHideBtn;
+        if (youtubeEl && !youtubeEl.classList.contains('hidden')) {
+          youtubeEl.src = `https://www.youtube-nocookie.com/embed/${getYouTubeVideoId(VIDEO_TOUR_URL)}?autoplay=1&rel=0`;
+          return;
+        }
         videoEl?.play().catch(() => {
           // Autoplay or missing local file fallback handled gracefully
         });
       } else {
         videoEl?.pause();
+        if (youtubeEl && !youtubeEl.classList.contains('hidden')) youtubeEl.src = '';
         container.classList.add('hidden');
         if (lbl) lbl.textContent = dict.videoPlayBtn;
       }
