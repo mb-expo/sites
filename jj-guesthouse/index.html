@@ -8,6 +8,16 @@
     name="description"
     content="Modern, clean, and comfortable rooms near the beach in Avépozo – Lomé, Togo. Air conditioning, free Wi-Fi, secure parking, and airport pick-up. Book direct via WhatsApp or Email."
   />
+  <meta name="theme-color" content="#f5f2e9" />
+  <meta property="og:title" content="J &amp; J Guesthouse | Avépozo, Lomé" />
+  <meta
+    property="og:description"
+    content="A calm coastal stay in Avépozo, Lomé. Explore the rooms and book direct."
+  />
+  <meta
+    property="og:image"
+    content="https://mb-expo.github.io/sites/jj-guesthouse/images/4c1f362a-34ce-4293-8d32-1c8eef884372.JPG"
+  />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -57,6 +67,401 @@
       },
     };
   </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173a32;
+      --muted: #64736c;
+      --paper: #f5f2e9;
+      --line: #e5e0d2;
+      --leaf: #24634d;
+      --leaf-dark: #194c3b;
+      --sun: #d3a452;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 86% 0%, rgba(216, 229, 207, 0.48), transparent 34rem),
+        var(--paper);
+      color: #263832;
+    }
+
+    .min-h-screen.max-w-xl {
+      width: min(1160px, calc(100% - 64px));
+      max-width: 1160px;
+      margin-inline: auto;
+      padding: 28px 0 64px;
+    }
+
+    header.flex.items-center.justify-between.gap-3.mb-5 {
+      min-height: 54px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(23, 58, 50, 0.12);
+    }
+
+    header > div:first-child {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    header > div:first-child span:last-child {
+      color: var(--ink);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    header > div:first-child span:first-child {
+      width: 9px;
+      height: 9px;
+      box-shadow: 0 0 0 5px rgba(36, 99, 77, 0.1);
+    }
+
+    header > div[role="group"] {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: var(--line);
+    }
+
+    section[aria-labelledby="hero-heading"] {
+      display: grid;
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+      grid-template-rows: auto auto auto auto 1fr;
+      column-gap: clamp(32px, 6vw, 76px);
+      align-items: center;
+      margin-bottom: 72px;
+      padding: 24px 0 0;
+      overflow: visible;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    section[aria-labelledby="hero-heading"] > img {
+      grid-column: 2;
+      grid-row: 1 / 6;
+      width: 100%;
+      height: clamp(380px, 44vw, 550px);
+      margin: 0;
+      border-radius: 7px 84px 7px 7px;
+      box-shadow: 0 24px 65px rgba(26, 49, 37, 0.16);
+      object-position: center;
+    }
+
+    section[aria-labelledby="hero-heading"] > div:nth-of-type(1) {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+      margin-bottom: 18px;
+      background: #f1e7cf;
+      border-color: #e8d8b5;
+      color: #725627;
+    }
+
+    #hero-heading {
+      grid-column: 1;
+      grid-row: 2;
+      max-width: 560px;
+      color: var(--ink);
+      font-size: clamp(2.7rem, 5vw, 4.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+    }
+
+    #hero-tagline {
+      grid-column: 1;
+      grid-row: 3;
+      max-width: 460px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.4vw, 18px);
+      line-height: 1.75;
+    }
+
+    section[aria-labelledby="hero-heading"] > a {
+      grid-column: 1;
+      grid-row: 4;
+      margin-top: 20px;
+      color: var(--leaf);
+    }
+
+    section[aria-labelledby="hero-heading"] > div:last-child {
+      grid-column: 1;
+      grid-row: 5;
+      margin-top: 26px;
+      max-width: 470px;
+    }
+
+    #hero-wa-link,
+    #hero-call-link,
+    #hero-email-link,
+    #hero-maps-link {
+      min-height: 48px;
+      border-radius: 8px;
+    }
+
+    #hero-wa-link {
+      background: var(--leaf);
+      box-shadow: 0 8px 18px rgba(36, 99, 77, 0.14);
+    }
+
+    #hero-wa-link:hover {
+      background: var(--leaf-dark);
+    }
+
+    #hero-call-link {
+      background: #f1e7cf;
+      border-color: #e8d8b5;
+    }
+
+    #hero-email-link,
+    #hero-maps-link {
+      background: rgba(255, 255, 255, 0.56);
+      border-color: var(--line);
+    }
+
+    section[aria-labelledby="amenities-heading"],
+    section[aria-labelledby="rooms-heading"],
+    #photo-gallery {
+      margin-bottom: 72px;
+    }
+
+    #amenities-heading,
+    #gallery-heading,
+    #rooms-heading {
+      color: var(--ink);
+      font-size: 1.45rem;
+      letter-spacing: -0.035em;
+    }
+
+    section[aria-labelledby="amenities-heading"] > div.grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    section[aria-labelledby="amenities-heading"] > div.grid > div {
+      min-height: 142px;
+      padding: 20px;
+      border-radius: 8px;
+      border-color: var(--line);
+      box-shadow: 0 8px 22px rgba(34, 52, 39, 0.035);
+    }
+
+    section[aria-labelledby="amenities-heading"] > div.grid > div:last-child {
+      grid-column: span 2;
+      min-height: 142px;
+      align-items: center;
+    }
+
+    section[aria-labelledby="amenities-heading"] h3 {
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    section[aria-labelledby="amenities-heading"] p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    #photo-gallery > div:last-child {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    #photo-gallery figure {
+      border-radius: 8px;
+      border-color: var(--line);
+      box-shadow: 0 8px 22px rgba(34, 52, 39, 0.06);
+    }
+
+    #photo-gallery img {
+      transition: transform 350ms ease;
+    }
+
+    #photo-gallery figure:hover img {
+      transform: scale(1.035);
+    }
+
+    #room-cards-container {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    #room-cards-container > div {
+      display: flex;
+      min-height: 208px;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 8px;
+      border-color: var(--line);
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(34, 52, 39, 0.04);
+    }
+
+    #booking-section {
+      max-width: 850px;
+      margin: 0 auto 72px;
+      padding: clamp(24px, 5vw, 48px);
+      border-radius: 10px;
+      border-color: var(--line);
+      box-shadow: 0 20px 60px rgba(34, 52, 39, 0.07);
+      scroll-margin-top: 24px;
+    }
+
+    #calculator-heading {
+      color: var(--ink);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.04em;
+    }
+
+    #booking-section input,
+    #booking-section select {
+      border-color: var(--line);
+      border-radius: 7px;
+    }
+
+    #booking-section button {
+      min-height: 48px;
+      border-radius: 7px;
+    }
+
+    #estimate-total {
+      color: #f0d496;
+    }
+
+    footer {
+      border-top: 1px solid rgba(23, 58, 50, 0.12);
+      padding-top: 28px;
+    }
+
+    footer > p:first-child {
+      color: var(--ink);
+    }
+
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid #d3a452 !important;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .min-h-screen.max-w-xl {
+        width: min(100% - 36px, 560px);
+        padding: 18px 0 42px;
+      }
+
+      header.flex.items-center.justify-between.gap-3.mb-5 {
+        margin-bottom: 12px;
+        padding-bottom: 16px;
+      }
+
+      section[aria-labelledby="hero-heading"] {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-bottom: 54px;
+        padding-top: 14px;
+      }
+
+      section[aria-labelledby="hero-heading"] > img {
+        order: -1;
+        width: 100%;
+        height: clamp(260px, 68vw, 390px);
+        margin: 0 0 28px;
+        border-radius: 7px 64px 7px 7px;
+      }
+
+      section[aria-labelledby="hero-heading"] > div:nth-of-type(1) {
+        margin-bottom: 16px;
+      }
+
+      #hero-heading {
+        font-size: clamp(2.7rem, 11vw, 4rem);
+      }
+
+      #hero-tagline {
+        margin-top: 14px;
+        font-size: 15px;
+      }
+
+      section[aria-labelledby="hero-heading"] > a {
+        margin-top: 16px;
+      }
+
+      section[aria-labelledby="hero-heading"] > div:last-child {
+        margin-top: 22px;
+      }
+
+      section[aria-labelledby="amenities-heading"],
+      section[aria-labelledby="rooms-heading"],
+      #photo-gallery {
+        margin-bottom: 54px;
+      }
+
+      section[aria-labelledby="amenities-heading"] > div.grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      section[aria-labelledby="amenities-heading"] > div.grid > div {
+        min-height: 128px;
+        padding: 16px;
+      }
+
+      section[aria-labelledby="amenities-heading"] > div.grid > div:last-child {
+        grid-column: span 2;
+        min-height: 96px;
+      }
+
+      #photo-gallery > div:last-child {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #room-cards-container {
+        grid-template-columns: 1fr;
+      }
+
+      #room-cards-container > div {
+        min-height: 0;
+      }
+
+      #booking-section {
+        margin-bottom: 54px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .min-h-screen.max-w-xl {
+        width: calc(100% - 28px);
+      }
+
+      header > div:first-child span:last-child {
+        font-size: 11px;
+      }
+
+      #photo-gallery > div:last-child {
+        gap: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body class="bg-ivory-50 text-slate-800 antialiased selection:bg-palm-100 selection:text-navy-900">
 
