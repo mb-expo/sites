@@ -302,12 +302,12 @@
         </div>
       </section>
 
-      <!-- Interactive 2-Night WhatsApp Quote Calculator -->
+      <!-- Interactive rate calculator and WhatsApp reservation request -->
       <section id="booking" class="bg-white rounded-2xl p-4 shadow-md border border-ocean-100 scroll-mt-20">
         <div class="flex items-center justify-between gap-2 mb-3">
           <div>
-            <h2 class="text-base font-extrabold text-slate-900" data-i18n="calcTitle">Demande de réservation directe</h2>
-            <p class="text-xs text-slate-500" data-i18n="calcSub">Pré-remplit votre message WhatsApp • Réponse rapide</p>
+            <h2 class="text-base font-extrabold text-slate-900" data-i18n="calcTitle">Calculer mon séjour & réserver</h2>
+            <p class="text-xs text-slate-500" data-i18n="calcSub">Estimation avant votre demande WhatsApp</p>
           </div>
           <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-palm-50 text-palm-700 border border-palm-200 shrink-0" data-i18n="zeroFeePill">0% frais OTA</span>
         </div>
@@ -348,14 +348,30 @@
               </select>
             </div>
             <div>
-              <label for="paymentMethod" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblPayment">Paiement préféré</label>
+              <label for="paymentMethod" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblPayment">Paiement de l'acompte</label>
               <select id="paymentMethod"
                 class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-ocean-500 outline-none text-xs font-medium">
-                <option value="mobile_money" data-i18n="payMobileMoney">Mixx by Yas / Flooz</option>
-                <option value="card_diaspora" data-i18n="payDiaspora">Carte / PayPal / Apple Cash / Zelle</option>
-                <option value="cash" data-i18n="payCash">Espèces à l'arrivée</option>
+                <option value="mobile_money" data-i18n="payMobileMoney">T-Money / Flooz</option>
+                <option value="bank_transfer" data-i18n="payBankTransfer">Virement bancaire</option>
               </select>
             </div>
+          </div>
+
+          <div id="priceEstimate" class="rounded-xl border border-ocean-100 bg-ocean-50 p-3 text-xs text-ocean-950" aria-live="polite">
+            <p class="font-extrabold text-sm" data-i18n="estimateTitle">Estimation du séjour</p>
+            <p id="ratePlanLabel" class="mt-1 font-semibold"></p>
+            <dl class="mt-2 space-y-1.5">
+              <div class="flex justify-between gap-3"><dt data-i18n="roomSubtotalLabel">Hébergement</dt><dd id="roomSubtotal" class="text-right font-semibold"></dd></div>
+              <div class="flex justify-between gap-3"><dt data-i18n="cleaningFeeLabel">Forfait ménage (par séjour)</dt><dd id="cleaningFee" class="text-right font-semibold">10 000 FCFA</dd></div>
+              <div id="pailloteEstimateRow" class="hidden flex justify-between gap-3"><dt data-i18n="pailloteFeeLabel">Paillote + BBQ</dt><dd id="pailloteFee" class="text-right font-semibold"></dd></div>
+              <div class="flex justify-between gap-3 border-t border-ocean-200 pt-1.5 font-extrabold"><dt data-i18n="stayTotalLabel">Total estimé du séjour</dt><dd id="stayTotal" class="text-right"></dd></div>
+              <div class="flex justify-between gap-3"><dt data-i18n="bookingDepositLabel">Acompte à verser pour confirmer (50 %)</dt><dd id="bookingDeposit" class="text-right font-semibold"></dd></div>
+              <div class="flex justify-between gap-3"><dt data-i18n="balanceLabel">Solde à l'arrivée</dt><dd id="balanceAtCheckin" class="text-right font-semibold"></dd></div>
+              <div class="flex justify-between gap-3"><dt data-i18n="securityDepositLabel">Caution remboursable à l'arrivée</dt><dd id="securityDeposit" class="text-right font-semibold">25 000 FCFA</dd></div>
+              <div id="arrivalTotalRow" class="flex justify-between gap-3 border-t border-ocean-200 pt-1.5 font-bold"><dt data-i18n="arrivalTotalLabel">À régler à l'arrivée (solde + caution)</dt><dd id="arrivalTotal" class="text-right"></dd></div>
+            </dl>
+            <p id="estimateNotice" class="mt-2 leading-relaxed text-ocean-800" data-i18n="estimateNotice">Les tarifs week-end s'appliquent du vendredi au dimanche. Les jours fériés sont à confirmer auprès de l'hôte.</p>
+            <p id="estimateError" class="hidden mt-2 font-semibold text-red-700" role="alert"></p>
           </div>
 
           <!-- Optional Add-ons -->
@@ -364,9 +380,22 @@
               <input type="checkbox" id="pailloteToggle" class="mt-0.5 w-4 h-4 rounded text-ocean-600 focus:ring-ocean-500 border-slate-300" />
               <div class="text-xs leading-snug">
                 <p class="font-bold text-slate-800" data-i18n="optPailloteTitle">Ajouter la Paillote à l'étage + BBQ</p>
-                <p class="text-slate-500" data-i18n="optPailloteSub">Option idéale pour le week-end (tarif sur devis)</p>
+                <p class="text-slate-500" data-i18n="optPailloteSub">5 000 FCFA par séjour, ou 10 000 FCFA par jour pour une réception.</p>
               </div>
             </label>
+            <div id="pailloteOptions" class="hidden grid grid-cols-2 gap-2.5 pl-7">
+              <div>
+                <label for="pailloteMode" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="pailloteModeLabel">Type d'accès</label>
+                <select id="pailloteMode" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-medium">
+                  <option value="stay" data-i18n="pailloteStayOption">Accès par séjour — 5 000 FCFA</option>
+                  <option value="event" data-i18n="pailloteEventOption">Réception — 10 000 FCFA / jour</option>
+                </select>
+              </div>
+              <div id="pailloteDaysField" class="hidden">
+                <label for="pailloteDays" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="pailloteDaysLabel">Jours de réception</label>
+                <input type="number" id="pailloteDays" min="1" max="90" value="1" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-medium" />
+              </div>
+            </div>
 
             <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-slate-50 transition">
               <input type="checkbox" id="includeVideoInQuote" checked class="w-4 h-4 rounded text-ocean-600 focus:ring-ocean-500 border-slate-300" />
@@ -384,7 +413,7 @@
           </button>
 
           <p class="text-[11px] text-center text-slate-500 leading-relaxed" data-i18n="waDisclaimer">
-            Acompte de 50% pour bloquer vos dates • Caution remboursable à l'arrivée.
+            Acompte de 50 % pour confirmer les dates • Solde et caution remboursable à régler à l'arrivée.
           </p>
         </form>
       </section>
@@ -495,6 +524,19 @@
     // Application State
     let currentLang = 'fr';
     let primaryWhatsApp = '22891058299';
+    const BOOKING_RATES = {
+      weekday: 22500,
+      weekend: 26000,
+      weekly: 20000,
+      monthly: 17000,
+      weeklyMinimum: 7,
+      monthlyMinimum: 28,
+      cleaning: 10000,
+      securityDeposit: 25000,
+      bookingDepositPercent: 50,
+      pailloteStay: 5000,
+      pailloteEventDay: 10000,
+    };
 
     // Translations Dictionary (FR / EN)
     const i18n = {
@@ -537,22 +579,42 @@
         am8Sub: 'Caméras & clôture',
         pailloteHighlightTitle: "Option : Paillote à l'étage + Barbecue",
         pailloteHighlightSub: 'Parfait pour vos soirées grillades en famille ou entre amis.',
-        calcTitle: 'Demande de réservation directe',
-        calcSub: 'Pré-remplit votre message WhatsApp • Réponse rapide',
+        calcTitle: 'Calculer mon séjour & réserver',
+        calcSub: 'Estimation avant votre demande WhatsApp',
         zeroFeePill: '0% frais OTA',
         lblCheckin: 'Arrivée',
         lblCheckout: 'Départ',
         lblDuration: 'Durée estimée :',
         lblGuests: 'Voyageurs',
-        lblPayment: 'Paiement préféré',
-        payMobileMoney: 'Mixx by Yas / Flooz',
-        payDiaspora: 'Carte / PayPal / Apple Cash / Zelle',
-        payCash: "Espèces à l'arrivée",
+        lblPayment: "Paiement de l'acompte",
+        payMobileMoney: 'T-Money / Flooz',
+        payBankTransfer: 'Virement bancaire',
+        estimateTitle: 'Estimation du séjour',
+        roomSubtotalLabel: 'Hébergement',
+        cleaningFeeLabel: 'Forfait ménage (par séjour)',
+        pailloteFeeLabel: 'Paillote + BBQ',
+        stayTotalLabel: 'Total estimé du séjour',
+        bookingDepositLabel: 'Acompte à verser pour confirmer (50 %)',
+        balanceLabel: "Solde à régler à l'arrivée",
+        securityDepositLabel: "Caution remboursable à l'arrivée",
+        arrivalTotalLabel: "À régler à l'arrivée (solde + caution)",
+        estimateNotice: "Les tarifs week-end s'appliquent du vendredi au dimanche. Les jours fériés sont à confirmer auprès de l'hôte. Estimation indicative, sous réserve de disponibilité.",
+        estimateNoDates: 'Choisissez des dates valides pour calculer le tarif.',
+        estimateInvalidDates: "La date de départ doit être postérieure à la date d'arrivée.",
+        estimateWeekendMinimum: 'Un séjour incluant le week-end nécessite au moins 2 nuits.',
+        estimateInvalidPailloteDays: 'Indiquez au moins un jour de réception pour calculer l’option.',
+        estimateStandardRate: 'Tarif standard : {weekdays} nuit(s) en semaine + {weekends} nuit(s) week-end',
+        estimateWeeklyRate: 'Tarif semaine : {rate} / nuit (séjour de 7 à 27 nuits)',
+        estimateMonthlyRate: 'Tarif mois : {rate} / nuit (séjour de 28 nuits ou plus)',
+        pailloteModeLabel: "Type d'accès",
+        pailloteStayOption: 'Accès par séjour — 5 000 FCFA',
+        pailloteEventOption: 'Réception — 10 000 FCFA / jour',
+        pailloteDaysLabel: 'Jours de réception',
         optPailloteTitle: "Ajouter la Paillote à l'étage + BBQ",
-        optPailloteSub: 'Option idéale pour le week-end (tarif sur devis)',
+        optPailloteSub: '5 000 FCFA par séjour, ou 10 000 FCFA par jour pour une réception.',
         optIncludeVideo: 'Inclure le lien de la visite vidéo dans mon message',
         btnSendWa: 'Vérifier la disponibilité sur WhatsApp',
-        waDisclaimer: "Acompte de 50% pour bloquer vos dates • Caution remboursable à l'arrivée.",
+        waDisclaimer: "Acompte de 50 % pour confirmer les dates • Solde et caution remboursable à régler à l'arrivée.",
         contactsTitle: 'Contacts directs & Localisation',
         contactPrimary: 'Ligne principale (WhatsApp & Appel)',
         contactSecondary: 'Ligne secondaire (WhatsApp & Appel)',
@@ -606,22 +668,42 @@
         am8Sub: 'CCTV cameras & gated wall',
         pailloteHighlightTitle: 'Optional: 2nd-Floor Paillote + BBQ',
         pailloteHighlightSub: 'Ideal for family gatherings and weekend cookouts.',
-        calcTitle: 'Direct Booking Request',
-        calcSub: 'Pre-fills your WhatsApp message • Fast reply',
+        calcTitle: 'Estimate your stay & book',
+        calcSub: 'See an estimate before requesting on WhatsApp',
         zeroFeePill: '0% OTA fees',
         lblCheckin: 'Check-in',
         lblCheckout: 'Check-out',
         lblDuration: 'Estimated stay:',
         lblGuests: 'Guests',
-        lblPayment: 'Preferred payment',
-        payMobileMoney: 'Mixx by Yas / Flooz',
-        payDiaspora: 'Card / PayPal / Apple Cash / Zelle',
-        payCash: 'Cash on arrival',
+        lblPayment: 'Deposit payment method',
+        payMobileMoney: 'T-Money / Flooz',
+        payBankTransfer: 'Bank transfer',
+        estimateTitle: 'Stay estimate',
+        roomSubtotalLabel: 'Accommodation',
+        cleaningFeeLabel: 'Cleaning fee (per stay)',
+        pailloteFeeLabel: 'Paillote + BBQ',
+        stayTotalLabel: 'Estimated stay total',
+        bookingDepositLabel: 'Booking deposit due to confirm (50%)',
+        balanceLabel: 'Balance due at check-in',
+        securityDepositLabel: 'Refundable security deposit at check-in',
+        arrivalTotalLabel: 'Due at check-in (balance + security deposit)',
+        estimateNotice: 'Weekend rates apply Friday through Sunday. Public holiday rates must be confirmed with the host. Estimate only; subject to availability.',
+        estimateNoDates: 'Choose valid dates to calculate your rate.',
+        estimateInvalidDates: 'Check-out must be after check-in.',
+        estimateWeekendMinimum: 'Stays that include a weekend require at least 2 nights.',
+        estimateInvalidPailloteDays: 'Enter at least one event day to calculate this add-on.',
+        estimateStandardRate: 'Standard rate: {weekdays} weekday night(s) + {weekends} weekend night(s)',
+        estimateWeeklyRate: 'Weekly rate: {rate} / night (7–27-night stay)',
+        estimateMonthlyRate: 'Monthly rate: {rate} / night (28 nights or more)',
+        pailloteModeLabel: 'Access type',
+        pailloteStayOption: 'Per stay — 5,000 CFA',
+        pailloteEventOption: 'Event — 10,000 CFA / day',
+        pailloteDaysLabel: 'Event days',
         optPailloteTitle: 'Add 2nd-Floor Paillote + BBQ',
-        optPailloteSub: 'Great weekend upgrade (quoted on WhatsApp)',
+        optPailloteSub: '5,000 CFA per stay, or 10,000 CFA per day for an event.',
         optIncludeVideo: 'Include the video tour link in my message',
         btnSendWa: 'Check availability on WhatsApp',
-        waDisclaimer: '50% deposit locks your dates • Refundable security deposit on arrival.',
+        waDisclaimer: '50% deposit to confirm dates • Balance and refundable security deposit due at check-in.',
         contactsTitle: 'Direct Contacts & Location',
         contactPrimary: 'Primary line (WhatsApp & Call)',
         contactSecondary: 'Secondary line (WhatsApp & Call)',
@@ -691,19 +773,107 @@
       document.getElementById('checkoutDate').value = fmt(sunday);
     }
 
-    // Calculate nights and update summary labels
-    function getNightsCount() {
+    function parseBookingDate(value) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
+      const [year, month, day] = value.split('-').map(Number);
+      const timestamp = Date.UTC(year, month - 1, day);
+      const parsed = new Date(timestamp);
+      if (
+        parsed.getUTCFullYear() !== year ||
+        parsed.getUTCMonth() !== month - 1 ||
+        parsed.getUTCDate() !== day
+      ) return null;
+      return timestamp;
+    }
+
+    function formatCFA(amount) {
+      const formatted = Math.round(amount).toLocaleString(currentLang === 'fr' ? 'fr-FR' : 'en-US');
+      return `${formatted} ${currentLang === 'fr' ? 'FCFA' : 'CFA'}`;
+    }
+
+    function getBookingQuote() {
       const inVal = document.getElementById('checkinDate').value;
       const outVal = document.getElementById('checkoutDate').value;
-      if (!inVal || !outVal) return 2;
-      const start = new Date(inVal);
-      const end = new Date(outVal);
-      const diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
-      return diff > 0 ? diff : 1;
+      const checkin = parseBookingDate(inVal);
+      const checkout = parseBookingDate(outVal);
+      const nights = checkin !== null && checkout !== null && checkout > checkin
+        ? (checkout - checkin) / 86400000
+        : 0;
+      let weekdayNights = 0;
+      let weekendNights = 0;
+
+      for (let night = 0; night < nights; night += 1) {
+        const day = new Date(checkin + night * 86400000).getUTCDay();
+        if (day === 0 || day === 5 || day === 6) weekendNights += 1;
+        else weekdayNights += 1;
+      }
+
+      let ratePlan = 'standard';
+      let accommodationTotal = 0;
+      let nightlyRate = 0;
+      if (nights >= BOOKING_RATES.monthlyMinimum) {
+        ratePlan = 'monthly';
+        nightlyRate = BOOKING_RATES.monthly;
+        accommodationTotal = nights * nightlyRate;
+      } else if (nights >= BOOKING_RATES.weeklyMinimum) {
+        ratePlan = 'weekly';
+        nightlyRate = BOOKING_RATES.weekly;
+        accommodationTotal = nights * nightlyRate;
+      } else {
+        accommodationTotal =
+          weekdayNights * BOOKING_RATES.weekday +
+          weekendNights * BOOKING_RATES.weekend;
+      }
+
+      const pailloteSelected = document.getElementById('pailloteToggle').checked;
+      const pailloteMode = document.getElementById('pailloteMode').value;
+      const pailloteDays = Number.parseInt(document.getElementById('pailloteDays').value, 10);
+      const pailloteDaysValid = !pailloteSelected ||
+        pailloteMode !== 'event' ||
+        (Number.isInteger(pailloteDays) && pailloteDays >= 1 && pailloteDays <= 90);
+      const pailloteFee = !pailloteSelected
+        ? 0
+        : pailloteMode === 'event'
+          ? (pailloteDaysValid ? pailloteDays * BOOKING_RATES.pailloteEventDay : 0)
+          : BOOKING_RATES.pailloteStay;
+      const cleaningFee = BOOKING_RATES.cleaning;
+      const stayTotal = accommodationTotal + cleaningFee + pailloteFee;
+      const bookingDeposit = stayTotal * BOOKING_RATES.bookingDepositPercent / 100;
+      const balanceAtCheckin = stayTotal - bookingDeposit;
+      const arrivalTotal = balanceAtCheckin + BOOKING_RATES.securityDeposit;
+
+      let error = '';
+      if (!inVal || !outVal) error = i18n[currentLang].estimateNoDates;
+      else if (!nights) error = i18n[currentLang].estimateInvalidDates;
+      else if (weekendNights > 0 && nights < 2) error = i18n[currentLang].estimateWeekendMinimum;
+      else if (!pailloteDaysValid) error = i18n[currentLang].estimateInvalidPailloteDays;
+
+      return {
+        checkin: inVal,
+        checkout: outVal,
+        nights,
+        weekdayNights,
+        weekendNights,
+        ratePlan,
+        nightlyRate,
+        accommodationTotal,
+        cleaningFee,
+        pailloteSelected,
+        pailloteMode,
+        pailloteDays,
+        pailloteFee,
+        stayTotal,
+        bookingDeposit,
+        balanceAtCheckin,
+        securityDeposit: BOOKING_RATES.securityDeposit,
+        arrivalTotal,
+        error,
+      };
     }
 
     function updateBookingQuote() {
-      const nights = getNightsCount();
+      const quote = getBookingQuote();
+      const nights = quote.nights;
       const dict = i18n[currentLang];
       const unit = nights === 1 ? dict.nightSingular : dict.nightPlural;
       const label = document.getElementById('nightsCountLabel');
@@ -714,6 +884,31 @@
           ? `${nights} ${unit} • Villa 3 ch.`
           : `${nights} ${unit} • 3-BR Villa`;
       }
+
+      const planLabel = document.getElementById('ratePlanLabel');
+      const estimateError = document.getElementById('estimateError');
+      const weekdayTemplate = dict.estimateStandardRate;
+      if (quote.ratePlan === 'monthly') {
+        planLabel.textContent = dict.estimateMonthlyRate.replace('{rate}', formatCFA(quote.nightlyRate));
+      } else if (quote.ratePlan === 'weekly') {
+        planLabel.textContent = dict.estimateWeeklyRate.replace('{rate}', formatCFA(quote.nightlyRate));
+      } else {
+        planLabel.textContent = weekdayTemplate
+          .replace('{weekdays}', quote.weekdayNights)
+          .replace('{weekends}', quote.weekendNights);
+      }
+
+      document.getElementById('roomSubtotal').textContent = quote.nights ? formatCFA(quote.accommodationTotal) : '—';
+      document.getElementById('cleaningFee').textContent = formatCFA(quote.cleaningFee);
+      document.getElementById('pailloteEstimateRow').classList.toggle('hidden', !quote.pailloteSelected);
+      document.getElementById('pailloteFee').textContent = formatCFA(quote.pailloteFee);
+      document.getElementById('stayTotal').textContent = quote.nights ? formatCFA(quote.stayTotal) : '—';
+      document.getElementById('bookingDeposit').textContent = quote.nights ? formatCFA(quote.bookingDeposit) : '—';
+      document.getElementById('balanceAtCheckin').textContent = quote.nights ? formatCFA(quote.balanceAtCheckin) : '—';
+      document.getElementById('securityDeposit').textContent = formatCFA(quote.securityDeposit);
+      document.getElementById('arrivalTotal').textContent = quote.nights ? formatCFA(quote.arrivalTotal) : '—';
+      estimateError.textContent = quote.error;
+      estimateError.classList.toggle('hidden', !quote.error);
     }
 
     // Initialize video tour URL & error fallback
@@ -804,12 +999,30 @@
     function sendWhatsAppBooking() {
       const checkin = document.getElementById('checkinDate').value;
       const checkout = document.getElementById('checkoutDate').value;
-      const nights = getNightsCount();
+      const quote = getBookingQuote();
+      const nights = quote.nights;
       const guests = document.getElementById('guestCount').value;
-      const paillote = document.getElementById('pailloteToggle').checked;
       const includeVideo = document.getElementById('includeVideoInQuote').checked;
       const paymentSelect = document.getElementById('paymentMethod');
       const paymentText = paymentSelect.options[paymentSelect.selectedIndex].text;
+
+      if (quote.error) {
+        document.getElementById('estimateError').textContent = quote.error;
+        document.getElementById('estimateError').classList.remove('hidden');
+        document.getElementById('estimateError').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const rateDescription = quote.ratePlan === 'monthly'
+        ? `${formatCFA(BOOKING_RATES.monthly)} / nuit (${nights} ${nights === 1 ? 'nuit' : 'nuits'})`
+        : quote.ratePlan === 'weekly'
+          ? `${formatCFA(BOOKING_RATES.weekly)} / nuit (${nights} ${nights === 1 ? 'nuit' : 'nuits'})`
+          : `${quote.weekdayNights} nuit(s) semaine × ${formatCFA(BOOKING_RATES.weekday)} + ${quote.weekendNights} nuit(s) week-end × ${formatCFA(BOOKING_RATES.weekend)}`;
+      const pailloteDescription = !quote.pailloteSelected
+        ? (currentLang === 'fr' ? 'Non' : 'No')
+        : quote.pailloteMode === 'event'
+          ? `${quote.pailloteDays} ${currentLang === 'fr' ? 'jour(s) de réception' : 'event day(s)'} — ${formatCFA(quote.pailloteFee)}`
+          : `${currentLang === 'fr' ? 'Par séjour' : 'Per stay'} — ${formatCFA(quote.pailloteFee)}`;
 
       let msg = '';
       if (currentLang === 'fr') {
@@ -817,23 +1030,37 @@
               `• *Arrivée :* ${checkin}\n` +
               `• *Départ :* ${checkout} (${nights} ${nights === 1 ? 'nuit' : 'nuits'})\n` +
               `• *Voyageurs :* ${guests}\n` +
-              `• *Option Paillote + BBQ :* ${paillote ? 'Oui' : 'Non'}\n` +
-              `• *Paiement préféré :* ${paymentText}`;
+              `• *Tarif hébergement :* ${rateDescription}\n` +
+              `• *Forfait ménage :* ${formatCFA(quote.cleaningFee)}\n` +
+              `• *Option Paillote + BBQ :* ${pailloteDescription}\n` +
+              `• *Total estimé du séjour :* ${formatCFA(quote.stayTotal)}\n` +
+              `• *Acompte de 50 % pour confirmer :* ${formatCFA(quote.bookingDeposit)}\n` +
+              `• *Solde à l'arrivée :* ${formatCFA(quote.balanceAtCheckin)}\n` +
+              `• *Caution remboursable à l'arrivée :* ${formatCFA(quote.securityDeposit)}\n` +
+              `• *Total à régler à l'arrivée :* ${formatCFA(quote.arrivalTotal)}\n` +
+              `• *Paiement de l'acompte :* ${paymentText}`;
         if (includeVideo) {
           msg += `\n• *Visite vidéo :* ${VIDEO_TOUR_URL}`;
         }
-        msg += `\n\nMerci de me confirmer la disponibilité et le tarif direct !`;
+        msg += `\n\nMerci de confirmer la disponibilité et l'estimation. Les tarifs des jours fériés sont à confirmer.`;
       } else {
         msg = `Hello! I would like to book the *Villa Yovokomé (3 bedrooms)* in Kpogan, Lomé directly.\n\n` +
               `• *Check-in:* ${checkin}\n` +
               `• *Check-out:* ${checkout} (${nights} ${nights === 1 ? 'night' : 'nights'})\n` +
               `• *Guests:* ${guests}\n` +
-              `• *Paillote + BBQ add-on:* ${paillote ? 'Yes' : 'No'}\n` +
-              `• *Preferred payment:* ${paymentText}`;
+              `• *Accommodation rate:* ${rateDescription}\n` +
+              `• *Cleaning fee:* ${formatCFA(quote.cleaningFee)}\n` +
+              `• *Paillote + BBQ add-on:* ${pailloteDescription}\n` +
+              `• *Estimated stay total:* ${formatCFA(quote.stayTotal)}\n` +
+              `• *50% booking deposit:* ${formatCFA(quote.bookingDeposit)}\n` +
+              `• *Balance due at check-in:* ${formatCFA(quote.balanceAtCheckin)}\n` +
+              `• *Refundable security deposit at check-in:* ${formatCFA(quote.securityDeposit)}\n` +
+              `• *Total due at check-in:* ${formatCFA(quote.arrivalTotal)}\n` +
+              `• *Deposit payment method:* ${paymentText}`;
         if (includeVideo) {
           msg += `\n• *Video tour:* ${VIDEO_TOUR_URL}`;
         }
-        msg += `\n\nPlease confirm availability and the direct rate!`;
+        msg += `\n\nPlease confirm availability and this estimate. Public holiday rates must be confirmed.`;
       }
 
       const waUrl = `https://wa.me/${primaryWhatsApp}?text=${encodeURIComponent(msg)}`;
@@ -891,8 +1118,24 @@
     document.addEventListener('DOMContentLoaded', () => {
       initVideoTour();
       initDefaultDates();
-      ['checkinDate', 'checkoutDate', 'guestCount', 'pailloteToggle', 'includeVideoInQuote', 'paymentMethod'].forEach((id) => {
+      ['checkinDate', 'checkoutDate', 'guestCount', 'includeVideoInQuote', 'paymentMethod', 'pailloteMode', 'pailloteDays'].forEach((id) => {
         document.getElementById(id)?.addEventListener('change', updateBookingQuote);
+      });
+      document.getElementById('checkinDate')?.addEventListener('input', updateBookingQuote);
+      document.getElementById('checkoutDate')?.addEventListener('input', updateBookingQuote);
+      document.getElementById('pailloteToggle')?.addEventListener('change', () => {
+        document.getElementById('pailloteOptions').classList.toggle(
+          'hidden',
+          !document.getElementById('pailloteToggle').checked
+        );
+        updateBookingQuote();
+      });
+      document.getElementById('pailloteMode')?.addEventListener('change', () => {
+        document.getElementById('pailloteDaysField').classList.toggle(
+          'hidden',
+          document.getElementById('pailloteMode').value !== 'event'
+        );
+        updateBookingQuote();
       });
       updateBookingQuote();
     });
