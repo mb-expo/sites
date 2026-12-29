@@ -187,22 +187,13 @@
             <svg class="w-4 h-4 text-sand-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
             <span id="btnToggleVideoLabel" data-i18n="videoPlayBtn">Regarder la vidéo ici</span>
           </button>
-          <div class="grid grid-cols-2 gap-2">
-            <a id="externalVideoLink" href="#" target="_blank" rel="noopener noreferrer"
-              class="py-2.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1 transition text-center">
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-              </svg>
-              <span data-i18n="videoOpenBtn">Ouvrir</span>
-            </a>
-            <button type="button" onclick="copyVideoLink()"
-              class="py-2.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-              </svg>
-              <span data-i18n="videoCopyBtn">Copier</span>
-            </button>
-          </div>
+          <button type="button" onclick="copyVideoLink()"
+            class="w-full py-2.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+            <span data-i18n="videoCopyBtn">Copier</span>
+          </button>
         </div>
 
         <!-- Toggleable Inline Video Player -->
@@ -677,7 +668,6 @@
         videoSub: "Salon VIP, cuisine moderne, suite parentale, terrasses, garage et paillote BBQ à l'étage.",
         videoPlayBtn: 'Regarder la vidéo ici',
         videoHideBtn: 'Masquer la vidéo',
-        videoOpenBtn: 'Ouvrir',
         videoCopyBtn: 'Copier',
         videoFallbackTitle: 'Vidéo locale non détectée dans cet aperçu',
         videoFallbackDesc: 'Hébergez votre fichier MP4 sur Netlify, YouTube ou Google Drive puis remplacez VIDEO_TOUR_URL dans le code.',
@@ -816,7 +806,6 @@
         videoSub: 'VIP lounge, modern kitchen, master suite, terraces, garage, and rooftop paillote + BBQ.',
         videoPlayBtn: 'Watch video here',
         videoHideBtn: 'Hide video',
-        videoOpenBtn: 'Open',
         videoCopyBtn: 'Copy',
         videoFallbackTitle: 'Local video file not detected in this preview',
         videoFallbackDesc: 'Host your MP4 on Netlify, YouTube, or Google Drive and update VIDEO_TOUR_URL in the code.',
@@ -1526,13 +1515,10 @@
 
     // Initialize video tour URL & error fallback
     function initVideoTour() {
-      const extLink = document.getElementById('externalVideoLink');
       const srcEl = document.getElementById('villaVideoSource');
       const videoEl = document.getElementById('villaVideoPlayer');
       const youtubeEl = document.getElementById('villaYouTubePlayer');
       const fallback = document.getElementById('videoFallbackNotice');
-
-      if (extLink) extLink.href = VIDEO_TOUR_URL;
 
       const youtubeId = getYouTubeVideoId(VIDEO_TOUR_URL);
       if (youtubeId && youtubeEl) {
