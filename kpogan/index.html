@@ -304,7 +304,7 @@
         </div>
       </section>
 
-      <!-- Public availability calendar and host booking controls -->
+      <!-- Public availability calendar -->
       <section id="availability" class="bg-white rounded-2xl p-4 shadow-md border border-ocean-100 scroll-mt-20">
         <div class="flex items-start justify-between gap-3">
           <div>
@@ -314,6 +314,10 @@
           <span id="calendarConnectionBadge" class="shrink-0 rounded-lg bg-amber-50 border border-amber-200 px-2 py-1 text-[10px] font-bold text-amber-800" data-i18n="calendarSetupRequired">Configuration requise</span>
         </div>
         <p id="calendarStatus" class="mt-3 text-xs leading-relaxed text-slate-600" role="status" aria-live="polite"></p>
+        <div id="calendarTabs" class="hidden mt-3 grid grid-cols-2 gap-2" role="tablist" aria-label="Calendar sections">
+          <button id="availabilityTab" type="button" role="tab" aria-selected="true" aria-controls="calendarContent" class="rounded-lg bg-ocean-900 px-3 py-2.5 text-xs font-bold text-white" data-i18n="availabilityTab">Disponibilités</button>
+          <button id="adminTab" type="button" role="tab" aria-selected="false" aria-controls="adminPanel" class="hidden rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50" data-i18n="adminTab">Administration</button>
+        </div>
         <div id="calendarContent" class="hidden">
           <div class="mt-3 flex items-center justify-between gap-2">
             <button type="button" id="calendarPrevMonth" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-ocean-900 hover:bg-ocean-50" aria-label="Previous month">‹</button>
@@ -330,40 +334,44 @@
           <p class="mt-2 text-[10px] leading-relaxed text-slate-500" data-i18n="calendarCheckoutHint">Les dates réservées correspondent aux nuitées; un départ peut coïncider avec l'arrivée du prochain séjour.</p>
         </div>
 
-        <details id="hostCalendarPanel" class="mt-4 border-t border-slate-200 pt-3">
-          <summary class="cursor-pointer text-xs font-bold text-ocean-900" data-i18n="hostCalendarTitle">Gestion hôte / Host calendar management</summary>
-          <div id="hostLoginSection" class="mt-3">
-            <p class="text-xs leading-relaxed text-slate-600 mb-2" data-i18n="hostCalendarHelp">Connectez-vous avec le compte hôte pour enregistrer les réservations confirmées. Elles seront alors bloquées sur le calendrier public.</p>
-            <form id="hostLoginForm" class="grid gap-2">
-              <label class="text-xs font-semibold text-slate-700" for="hostEmail" data-i18n="hostEmailLabel">Courriel hôte</label>
-              <input id="hostEmail" type="email" autocomplete="username" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
-              <label class="text-xs font-semibold text-slate-700" for="hostPassword" data-i18n="hostPasswordLabel">Mot de passe</label>
-              <input id="hostPassword" type="password" autocomplete="current-password" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
-              <button type="submit" class="rounded-lg bg-ocean-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-ocean-800" data-i18n="hostLoginButton">Connexion hôte</button>
-            </form>
-          </div>
-          <div id="hostManagementSection" class="hidden mt-3">
-            <div class="mb-3 flex items-center justify-between gap-2">
-              <p id="hostSignedInLabel" class="text-xs font-semibold text-slate-700"></p>
-              <button id="hostLogoutButton" type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50" data-i18n="hostLogoutButton">Déconnexion</button>
-            </div>
-            <form id="hostBookingForm" class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="hostCheckin" class="mb-1 block text-xs font-semibold text-slate-700" data-i18n="hostBookingCheckin">Arrivée</label>
-                <input id="hostCheckin" type="date" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-2.5 text-xs" />
-              </div>
-              <div>
-                <label for="hostCheckout" class="mb-1 block text-xs font-semibold text-slate-700" data-i18n="hostBookingCheckout">Départ</label>
-                <input id="hostCheckout" type="date" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-2.5 text-xs" />
-              </div>
-              <button type="submit" class="col-span-2 rounded-lg bg-palm-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-palm-700" data-i18n="hostAddBookingButton">Ajouter une réservation confirmée</button>
-            </form>
-            <h3 class="mt-4 text-xs font-extrabold text-slate-800" data-i18n="hostUpcomingTitle">Réservations à venir</h3>
-            <ul id="hostBookingsList" class="mt-2 space-y-2"></ul>
-          </div>
-          <p id="hostCalendarMessage" class="mt-2 text-xs leading-relaxed text-slate-600" role="status" aria-live="polite"></p>
-          <a id="calendarSetupLink" class="hidden mt-2 inline-block text-xs font-bold text-ocean-700 underline" href="https://github.com/mb-expo/sites/blob/main/kpogan/CALENDAR_SETUP.md" target="_blank" rel="noopener noreferrer" data-i18n="calendarSetupLink">Guide de configuration Supabase</a>
+        <details id="adminSignIn" class="mt-4 border-t border-slate-200 pt-3">
+          <summary class="cursor-pointer text-xs font-semibold text-slate-500" data-i18n="adminSignInTitle">Connexion administrateur</summary>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="adminSignInHelp">L'accès est réservé à l'administrateur autorisé.</p>
+          <form id="adminSignInForm" class="mt-2 grid gap-2">
+            <label class="text-xs font-semibold text-slate-700" for="adminEmail" data-i18n="adminEmailLabel">Courriel administrateur</label>
+            <input id="adminEmail" type="email" autocomplete="username" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
+            <label class="text-xs font-semibold text-slate-700" for="adminPassword" data-i18n="adminPasswordLabel">Mot de passe</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
+            <button type="submit" class="rounded-lg bg-ocean-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-ocean-800" data-i18n="adminSignInButton">Connexion administrateur</button>
+          </form>
+          <p id="adminSignInMessage" class="mt-2 text-xs leading-relaxed text-slate-600" role="status" aria-live="polite"></p>
         </details>
+        <a id="calendarSetupLink" class="hidden mt-2 inline-block text-xs font-bold text-ocean-700 underline" href="https://github.com/mb-expo/sites/blob/main/kpogan/CALENDAR_SETUP.md" target="_blank" rel="noopener noreferrer" data-i18n="calendarSetupLink">Guide de configuration Supabase</a>
+      </section>
+
+      <section id="adminPanel" class="hidden bg-white rounded-2xl p-4 shadow-md border border-ocean-100 scroll-mt-20" role="tabpanel" aria-labelledby="adminTab">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900" data-i18n="adminPanelTitle">Administration du calendrier</h2>
+            <p id="adminSignedInLabel" class="mt-1 text-xs font-medium text-slate-500"></p>
+          </div>
+          <button id="adminSignOutButton" type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50" data-i18n="adminSignOutButton">Déconnexion</button>
+        </div>
+        <p class="mb-3 text-xs leading-relaxed text-slate-600" data-i18n="adminPanelHelp">Ajoutez ici les dates des réservations confirmées pour bloquer leur disponibilité sur le site.</p>
+        <form id="adminBookingForm" class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="adminCheckin" class="mb-1 block text-xs font-semibold text-slate-700" data-i18n="adminBookingCheckin">Arrivée</label>
+            <input id="adminCheckin" type="date" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-2.5 text-xs" />
+          </div>
+          <div>
+            <label for="adminCheckout" class="mb-1 block text-xs font-semibold text-slate-700" data-i18n="adminBookingCheckout">Départ</label>
+            <input id="adminCheckout" type="date" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-2.5 text-xs" />
+          </div>
+          <button type="submit" class="col-span-2 rounded-lg bg-palm-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-palm-700" data-i18n="adminAddBookingButton">Ajouter une réservation confirmée</button>
+        </form>
+        <h3 class="mt-4 text-xs font-extrabold text-slate-800" data-i18n="adminUpcomingTitle">Réservations à venir</h3>
+        <ul id="adminBookingsList" class="mt-2 space-y-2"></ul>
+        <p id="adminPanelMessage" class="mt-2 text-xs leading-relaxed text-slate-600" role="status" aria-live="polite"></p>
       </section>
 
       <!-- Interactive rate calculator and WhatsApp reservation request -->
@@ -626,29 +634,34 @@
         calendarInvalidRangeError: 'Choisissez une date de départ postérieure à l’arrivée.',
         calendarDateFieldError: 'Les dates sélectionnées sont déjà réservées.',
         calendarMonthFormat: 'long',
-        hostCalendarTitle: 'Gestion du calendrier hôte',
-        hostCalendarHelp: 'Connectez-vous avec le compte hôte pour enregistrer les réservations confirmées. Elles seront alors bloquées sur le calendrier public.',
-        hostEmailLabel: 'Courriel hôte',
-        hostPasswordLabel: 'Mot de passe',
-        hostLoginButton: 'Connexion hôte',
-        hostLogoutButton: 'Déconnexion',
-        hostBookingCheckin: 'Arrivée',
-        hostBookingCheckout: 'Départ',
-        hostAddBookingButton: 'Ajouter une réservation confirmée',
-        hostUpcomingTitle: 'Réservations à venir',
-        hostLoginRequired: 'Connectez-vous pour gérer les réservations.',
-        hostLoginError: 'Connexion impossible. Vérifiez vos identifiants.',
-        hostBookingDateError: 'Choisissez des dates valides et futures.',
-        hostBookingConflict: 'Ces dates chevauchent une réservation existante.',
-        hostBookingSaveError: 'Impossible d’enregistrer la réservation. Réessayez.',
-        hostBookingLoadError: 'Impossible de charger les réservations à venir.',
-        hostBookingSaved: 'Réservation ajoutée au calendrier.',
-        hostBookingRemove: 'Libérer ces dates',
-        hostBookingRemoveConfirm: 'Supprimer cette réservation confirmée et libérer ces dates ?',
-        hostBookingRemoveError: 'Impossible de supprimer la réservation.',
-        hostBookingRemoved: 'Réservation supprimée.',
-        hostNoBookings: 'Aucune réservation à venir.',
-        hostLogoutError: 'Impossible de fermer la session hôte.',
+        availabilityTab: 'Disponibilités',
+        adminTab: 'Administration',
+        adminSignInTitle: 'Connexion administrateur',
+        adminSignInHelp: "L'accès est réservé à l'administrateur autorisé.",
+        adminEmailLabel: 'Courriel administrateur',
+        adminPasswordLabel: 'Mot de passe',
+        adminSignInButton: 'Connexion administrateur',
+        adminPanelTitle: 'Administration du calendrier',
+        adminPanelHelp: 'Ajoutez ici les dates des réservations confirmées pour bloquer leur disponibilité sur le site.',
+        adminSignOutButton: 'Déconnexion',
+        adminBookingCheckin: 'Arrivée',
+        adminBookingCheckout: 'Départ',
+        adminAddBookingButton: 'Ajouter une réservation confirmée',
+        adminUpcomingTitle: 'Réservations à venir',
+        adminSignInError: 'Connexion impossible. Vérifiez vos identifiants.',
+        adminAccessDenied: "Ce compte n'est pas autorisé à administrer le calendrier.",
+        adminLoginRequired: 'Connectez-vous avec le compte administrateur autorisé.',
+        adminBookingDateError: 'Choisissez des dates valides et futures.',
+        adminBookingConflict: 'Ces dates chevauchent une réservation existante.',
+        adminBookingSaveError: 'Impossible d’enregistrer la réservation. Réessayez.',
+        adminBookingLoadError: 'Impossible de charger les réservations à venir.',
+        adminBookingSaved: 'Réservation ajoutée au calendrier.',
+        adminBookingRemove: 'Libérer ces dates',
+        adminBookingRemoveConfirm: 'Supprimer cette réservation confirmée et libérer ces dates ?',
+        adminBookingRemoveError: 'Impossible de supprimer la réservation.',
+        adminBookingRemoved: 'Réservation supprimée.',
+        adminNoBookings: 'Aucune réservation à venir.',
+        adminSignOutError: 'Impossible de fermer la session administrateur.',
         calendarSupabaseLibraryError: 'Le service du calendrier ne s’est pas chargé. Actualisez la page ou demandez la disponibilité sur WhatsApp.',
         locationBadge: '200m du goudron • À quelques min de la plage',
         heroEyebrow: 'Maison de luxe • 3 Chambres',
@@ -760,29 +773,34 @@
         calendarInvalidRangeError: 'Choose a check-out date after check-in.',
         calendarDateFieldError: 'The selected dates are already booked.',
         calendarMonthFormat: 'long',
-        hostCalendarTitle: 'Host calendar management',
-        hostCalendarHelp: 'Sign in with the host account to add confirmed bookings. Added dates will be blocked on the public calendar.',
-        hostEmailLabel: 'Host email',
-        hostPasswordLabel: 'Password',
-        hostLoginButton: 'Host sign in',
-        hostLogoutButton: 'Sign out',
-        hostBookingCheckin: 'Check-in',
-        hostBookingCheckout: 'Check-out',
-        hostAddBookingButton: 'Add confirmed booking',
-        hostUpcomingTitle: 'Upcoming bookings',
-        hostLoginRequired: 'Sign in to manage bookings.',
-        hostLoginError: 'Could not sign in. Check your credentials.',
-        hostBookingDateError: 'Choose valid future dates.',
-        hostBookingConflict: 'These dates overlap an existing booking.',
-        hostBookingSaveError: 'Could not save the booking. Please try again.',
-        hostBookingLoadError: 'Could not load upcoming bookings.',
-        hostBookingSaved: 'Booking added to the calendar.',
-        hostBookingRemove: 'Release these dates',
-        hostBookingRemoveConfirm: 'Delete this confirmed booking and release these dates?',
-        hostBookingRemoveError: 'Could not remove the booking.',
-        hostBookingRemoved: 'Booking removed.',
-        hostNoBookings: 'No upcoming bookings.',
-        hostLogoutError: 'Could not sign out the host session.',
+        availabilityTab: 'Availability',
+        adminTab: 'Admin',
+        adminSignInTitle: 'Admin sign in',
+        adminSignInHelp: 'Calendar administration is restricted to the authorized admin account.',
+        adminEmailLabel: 'Admin email',
+        adminPasswordLabel: 'Password',
+        adminSignInButton: 'Admin sign in',
+        adminPanelTitle: 'Calendar administration',
+        adminPanelHelp: 'Add dates for confirmed bookings here to block them on the public calendar.',
+        adminSignOutButton: 'Sign out',
+        adminBookingCheckin: 'Check-in',
+        adminBookingCheckout: 'Check-out',
+        adminAddBookingButton: 'Add confirmed booking',
+        adminUpcomingTitle: 'Upcoming bookings',
+        adminSignInError: 'Could not sign in. Check your credentials.',
+        adminAccessDenied: 'This account is not authorized to administer the calendar.',
+        adminLoginRequired: 'Sign in with the authorized administrator account.',
+        adminBookingDateError: 'Choose valid future dates.',
+        adminBookingConflict: 'These dates overlap an existing booking.',
+        adminBookingSaveError: 'Could not save the booking. Please try again.',
+        adminBookingLoadError: 'Could not load upcoming bookings.',
+        adminBookingSaved: 'Booking added to the calendar.',
+        adminBookingRemove: 'Release these dates',
+        adminBookingRemoveConfirm: 'Delete this confirmed booking and release these dates?',
+        adminBookingRemoveError: 'Could not remove the booking.',
+        adminBookingRemoved: 'Booking removed.',
+        adminNoBookings: 'No upcoming bookings.',
+        adminSignOutError: 'Could not sign out the admin session.',
         calendarSupabaseLibraryError: 'The calendar service did not load. Refresh the page or ask about availability on WhatsApp.',
         locationBadge: '200m from paved road • Minutes to the beach',
         heroEyebrow: 'Luxury Rental • 3 Bedrooms',
@@ -908,8 +926,8 @@
 
       updateBookingQuote();
       if (calendarReady) renderAvailabilityCalendar();
-      if (calendarClient && !document.getElementById('hostManagementSection').classList.contains('hidden')) {
-        loadHostBookings();
+      if (calendarClient && !document.getElementById('adminPanel').classList.contains('hidden')) {
+        loadAdminBookings();
       }
     }
 
@@ -945,8 +963,8 @@
       document.getElementById('checkoutDate').value = fmt(sunday);
       document.getElementById('checkinDate').min = fmt(today);
       document.getElementById('checkoutDate').min = fmt(today);
-      document.getElementById('hostCheckin').min = fmt(today);
-      document.getElementById('hostCheckout').min = fmt(today);
+      document.getElementById('adminCheckin').min = fmt(today);
+      document.getElementById('adminCheckout').min = fmt(today);
       const [year, month] = checkinValue.split('-').map(Number);
       calendarViewDate = new Date(Date.UTC(year, month - 1, 1));
     }
@@ -1094,6 +1112,7 @@
     let calendarClient = null;
     let calendarBookings = [];
     let calendarReady = false;
+    let calendarAdminAuthorized = false;
     let calendarViewDate = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1));
 
     function isoDateFromUtc(date) {
@@ -1252,15 +1271,15 @@
         currentLang === 'fr' ? 'À jour' : 'Live';
       renderAvailabilityCalendar();
       setCalendarMessage('calendarReadyMessage');
-      if (!document.getElementById('hostManagementSection').classList.contains('hidden')) {
-        await loadHostBookings();
+      if (!document.getElementById('adminPanel').classList.contains('hidden')) {
+        await loadAdminBookings();
       }
 
       updateBookingQuote();
     }
 
-    async function loadHostBookings() {
-      const list = document.getElementById('hostBookingsList');
+    async function loadAdminBookings() {
+      const list = document.getElementById('adminBookingsList');
       list.replaceChildren();
       const today = bookingTodayISO();
       const { data, error } = await calendarClient
@@ -1269,14 +1288,14 @@
         .gte('check_out', today)
         .order('check_in', { ascending: true });
       if (error) {
-        setHostCalendarMessage('hostBookingLoadError', true);
-        console.error('Unable to load host bookings:', error.message);
+        setAdminMessage('adminBookingLoadError', true);
+        console.error('Unable to load admin bookings:', error.message);
         return;
       }
       if (!data.length) {
         const emptyItem = document.createElement('li');
         emptyItem.className = 'text-xs text-slate-500';
-        emptyItem.textContent = i18n[currentLang].hostNoBookings;
+        emptyItem.textContent = i18n[currentLang].adminNoBookings;
         list.appendChild(emptyItem);
         return;
       }
@@ -1289,62 +1308,69 @@
         const removeButton = document.createElement('button');
         removeButton.type = 'button';
         removeButton.className = 'shrink-0 rounded-md border border-red-200 px-2 py-1.5 text-[10px] font-bold text-red-700 hover:bg-red-50';
-        removeButton.textContent = i18n[currentLang].hostBookingRemove;
-        removeButton.addEventListener('click', () => removeHostBooking(booking.check_in, booking.check_out));
+        removeButton.textContent = i18n[currentLang].adminBookingRemove;
+        removeButton.addEventListener('click', () => removeAdminBooking(booking.check_in, booking.check_out));
         item.append(dates, removeButton);
         list.appendChild(item);
       });
     }
 
-    function setHostCalendarMessage(key, isError = false) {
-      const message = document.getElementById('hostCalendarMessage');
+    function setAdminMessage(key, isError = false) {
+      const message = document.getElementById('adminPanelMessage');
       message.textContent = i18n[currentLang][key];
       message.classList.toggle('text-red-700', isError);
       message.classList.toggle('text-slate-600', !isError);
     }
 
-    async function addHostBooking(event) {
+    function setAdminSignInMessage(text, isError = false) {
+      const message = document.getElementById('adminSignInMessage');
+      message.textContent = text;
+      message.classList.toggle('text-red-700', isError);
+      message.classList.toggle('text-slate-600', !isError);
+    }
+
+    async function addAdminBooking(event) {
       event.preventDefault();
-      const checkIn = document.getElementById('hostCheckin').value;
-      const checkOut = document.getElementById('hostCheckout').value;
+      const checkIn = document.getElementById('adminCheckin').value;
+      const checkOut = document.getElementById('adminCheckout').value;
       const today = bookingTodayISO();
       if (!parseBookingDate(checkIn) || !parseBookingDate(checkOut) || checkIn < today || checkOut <= checkIn) {
-        setHostCalendarMessage('hostBookingDateError', true);
+        setAdminMessage('adminBookingDateError', true);
         return;
       }
       if (isBookingRangeBooked(checkIn, checkOut)) {
-        setHostCalendarMessage('hostBookingConflict', true);
+        setAdminMessage('adminBookingConflict', true);
         return;
       }
       const { error } = await calendarClient
         .from('villa_bookings')
         .insert({ check_in: checkIn, check_out: checkOut });
       if (error) {
-        setHostCalendarMessage(
-          error.code === '23P01' ? 'hostBookingConflict' : 'hostBookingSaveError',
+        setAdminMessage(
+          error.code === '23P01' ? 'adminBookingConflict' : 'adminBookingSaveError',
           true
         );
-        console.error('Unable to add confirmed booking:', error.message);
+        console.error('Unable to add confirmed booking as admin:', error.message);
         return;
       }
-      document.getElementById('hostBookingForm').reset();
-      setHostCalendarMessage('hostBookingSaved');
+      document.getElementById('adminBookingForm').reset();
+      setAdminMessage('adminBookingSaved');
       await loadCalendarBookings();
     }
 
-    async function removeHostBooking(checkIn, checkOut) {
-      if (!window.confirm(i18n[currentLang].hostBookingRemoveConfirm)) return;
+    async function removeAdminBooking(checkIn, checkOut) {
+      if (!window.confirm(i18n[currentLang].adminBookingRemoveConfirm)) return;
       const { error } = await calendarClient
         .from('villa_bookings')
         .delete()
         .eq('check_in', checkIn)
         .eq('check_out', checkOut);
       if (error) {
-        setHostCalendarMessage('hostBookingRemoveError', true);
-        console.error('Unable to remove confirmed booking:', error.message);
+        setAdminMessage('adminBookingRemoveError', true);
+        console.error('Unable to remove confirmed booking as admin:', error.message);
         return;
       }
-      setHostCalendarMessage('hostBookingRemoved');
+      setAdminMessage('adminBookingRemoved');
       await loadCalendarBookings();
     }
 
@@ -1357,42 +1383,48 @@
         calendarViewDate = new Date(Date.UTC(calendarViewDate.getUTCFullYear(), calendarViewDate.getUTCMonth() + 1, 1));
         renderAvailabilityCalendar();
       });
-      document.getElementById('hostLoginForm').addEventListener('submit', async (event) => {
+      document.getElementById('availabilityTab').addEventListener('click', () => showCalendarTab('availability'));
+      document.getElementById('adminTab').addEventListener('click', () => showCalendarTab('admin'));
+      document.getElementById('adminSignInForm').addEventListener('submit', async (event) => {
         event.preventDefault();
-        setHostCalendarMessage('calendarLoadingMessage');
+        setAdminSignInMessage(i18n[currentLang].calendarLoadingMessage);
         const { error } = await calendarClient.auth.signInWithPassword({
-          email: document.getElementById('hostEmail').value.trim(),
-          password: document.getElementById('hostPassword').value,
+          email: document.getElementById('adminEmail').value.trim(),
+          password: document.getElementById('adminPassword').value,
         });
         if (error) {
-          setHostCalendarMessage('hostLoginError', true);
-          console.error('Host sign-in failed:', error.message);
+          setAdminSignInMessage(i18n[currentLang].adminSignInError, true);
+          console.error('Admin sign-in failed:', error.message);
         } else {
-          document.getElementById('hostPassword').value = '';
-          setHostCalendarMessage('calendarReadyMessage');
+          document.getElementById('adminPassword').value = '';
         }
       });
-      document.getElementById('hostLogoutButton').addEventListener('click', async () => {
+      document.getElementById('adminSignOutButton').addEventListener('click', async () => {
         const { error } = await calendarClient.auth.signOut();
         if (error) {
-          setHostCalendarMessage('hostLogoutError', true);
-          console.error('Host sign-out failed:', error.message);
+          setAdminMessage('adminSignOutError', true);
+          console.error('Admin sign-out failed:', error.message);
         }
       });
-      document.getElementById('hostBookingForm').addEventListener('submit', addHostBooking);
+      document.getElementById('adminBookingForm').addEventListener('submit', addAdminBooking);
+      document.getElementById('adminCheckin').addEventListener('change', (event) => {
+        const date = parseBookingDate(event.target.value);
+        if (date !== null) {
+          document.getElementById('adminCheckout').min =
+            isoDateFromUtc(new Date(date + 86400000));
+        }
+      });
       document.getElementById('checkinDate').addEventListener('change', renderAvailabilityCalendar);
       document.getElementById('checkoutDate').addEventListener('change', renderAvailabilityCalendar);
 
       const config = window.VILLA_CALENDAR_CONFIG;
       if (!config?.supabaseUrl || !config?.supabaseAnonKey) {
-        document.getElementById('hostLoginSection').classList.add('hidden');
         document.getElementById('calendarSetupLink').classList.remove('hidden');
         setCalendarMessage('calendarSetupMessage');
-        setHostCalendarMessage('calendarSetupMessage');
+        setAdminSignInMessage(i18n[currentLang].calendarSetupMessage, true);
         return;
       }
       if (!window.supabase?.createClient) {
-        document.getElementById('hostLoginSection').classList.add('hidden');
         document.getElementById('calendarSetupLink').classList.remove('hidden');
         setCalendarMessage('calendarSupabaseLibraryError', true);
         return;
@@ -1418,29 +1450,63 @@
         console.error('Unable to initialize Supabase calendar client:', error);
         return;
       }
+      function showCalendarTab(tab) {
+        const adminTab = document.getElementById('adminTab');
+        const adminAvailable = calendarAdminAuthorized;
+        const isAdmin = tab === 'admin' && adminAvailable;
+        document.getElementById('calendarContent').classList.toggle('hidden', isAdmin || !calendarReady);
+        document.getElementById('adminPanel').classList.toggle('hidden', !isAdmin);
+        document.getElementById('availabilityTab').setAttribute('aria-selected', String(!isAdmin));
+        adminTab.setAttribute('aria-selected', String(isAdmin));
+        document.getElementById('availabilityTab').className = !isAdmin
+          ? 'rounded-lg bg-ocean-900 px-3 py-2.5 text-xs font-bold text-white'
+          : 'rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50';
+        adminTab.className = adminAvailable && isAdmin
+          ? 'rounded-lg bg-ocean-900 px-3 py-2.5 text-xs font-bold text-white'
+          : `${adminAvailable ? '' : 'hidden '}rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50`;
+        if (isAdmin) loadAdminBookings();
+      }
+
+      async function applyAdminSession(session) {
+        const user = session?.user;
+        const authorized = user?.email?.toLowerCase() === 'messan03@gmail.com'
+          && user.app_metadata?.role === 'admin';
+        if (user && !authorized) {
+          calendarAdminAuthorized = false;
+          document.getElementById('adminTab').classList.add('hidden');
+          document.getElementById('adminSignIn').classList.remove('hidden');
+          document.getElementById('calendarTabs').classList.add('hidden');
+          showCalendarTab('availability');
+          await calendarClient.auth.signOut();
+          setAdminSignInMessage(i18n[currentLang].adminAccessDenied, true);
+          return;
+        }
+        document.getElementById('adminTab').classList.toggle('hidden', !authorized);
+        document.getElementById('adminSignIn').classList.toggle('hidden', authorized);
+        document.getElementById('adminSignedInLabel').textContent = authorized ? user.email : '';
+        calendarAdminAuthorized = authorized;
+        if (authorized) {
+          document.getElementById('calendarTabs').classList.remove('hidden');
+          setAdminSignInMessage('');
+          showCalendarTab('availability');
+          window.setTimeout(loadAdminBookings, 0);
+        } else {
+          document.getElementById('calendarTabs').classList.add('hidden');
+          showCalendarTab('availability');
+          setAdminMessage('adminLoginRequired');
+        }
+      }
+
       calendarClient.auth.onAuthStateChange((_event, session) => {
-        const signedIn = Boolean(session?.user);
-        document.getElementById('hostLoginSection').classList.toggle('hidden', signedIn);
-        document.getElementById('hostManagementSection').classList.toggle('hidden', !signedIn);
-        document.getElementById('hostSignedInLabel').textContent = signedIn
-          ? session.user.email
-          : '';
-        if (signedIn) window.setTimeout(loadHostBookings, 0);
-        else setHostCalendarMessage('hostLoginRequired');
+        window.setTimeout(() => applyAdminSession(session), 0);
       });
       calendarClient.auth.getSession().then(({ data, error }) => {
         if (error) {
-          setHostCalendarMessage('hostLoginError', true);
-          console.error('Unable to restore host session:', error.message);
+          setAdminSignInMessage(i18n[currentLang].adminSignInError, true);
+          console.error('Unable to restore admin session:', error.message);
           return;
         }
-        const session = data.session;
-        const signedIn = Boolean(session?.user);
-        document.getElementById('hostLoginSection').classList.toggle('hidden', signedIn);
-        document.getElementById('hostManagementSection').classList.toggle('hidden', !signedIn);
-        document.getElementById('hostSignedInLabel').textContent = signedIn ? session.user.email : '';
-        if (signedIn) loadHostBookings();
-        else setHostCalendarMessage('hostLoginRequired');
+        applyAdminSession(data.session);
       });
 
       loadCalendarBookings();
