@@ -3,7 +3,7 @@
 
     // Application State
     let currentLang = 'fr';
-    let primaryWhatsApp = '22891058299';
+    const bookingWhatsAppUrl = 'https://wa.me/12016670974?s=p';
     const BOOKING_RATES = {
       weekday: 22500,
       weekend: 26000,
@@ -1079,8 +1079,9 @@
         msg += `\n\nPlease confirm availability and this estimate.`;
       }
 
-      const waUrl = `https://wa.me/${primaryWhatsApp}?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      const waUrl = new URL(bookingWhatsAppUrl);
+      waUrl.searchParams.set('text', msg);
+      window.open(waUrl.href, '_blank', 'noopener,noreferrer');
     }
 
     // Copy helper using execCommand fallback for iFrames
