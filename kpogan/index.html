@@ -370,7 +370,7 @@
               <div class="flex justify-between gap-3"><dt data-i18n="securityDepositLabel">Caution remboursable à l'arrivée</dt><dd id="securityDeposit" class="text-right font-semibold">25 000 FCFA</dd></div>
               <div id="arrivalTotalRow" class="flex justify-between gap-3 border-t border-ocean-200 pt-1.5 font-bold"><dt data-i18n="arrivalTotalLabel">À régler à l'arrivée (solde + caution)</dt><dd id="arrivalTotal" class="text-right"></dd></div>
             </dl>
-            <p id="estimateNotice" class="mt-2 leading-relaxed text-ocean-800" data-i18n="estimateNotice">Les tarifs week-end s'appliquent du vendredi au dimanche. Les jours fériés sont à confirmer auprès de l'hôte.</p>
+            <p id="estimateNotice" class="mt-2 leading-relaxed text-ocean-800" data-i18n="estimateNotice">Les jours fériés sont facturés au tarif normal du jour de la semaine. Estimation indicative, sous réserve de disponibilité.</p>
             <p id="estimateError" class="hidden mt-2 font-semibold text-red-700" role="alert"></p>
           </div>
 
@@ -598,7 +598,7 @@
         balanceLabel: "Solde à régler à l'arrivée",
         securityDepositLabel: "Caution remboursable à l'arrivée",
         arrivalTotalLabel: "À régler à l'arrivée (solde + caution)",
-        estimateNotice: "Les tarifs week-end s'appliquent du vendredi au dimanche. Les jours fériés sont à confirmer auprès de l'hôte. Estimation indicative, sous réserve de disponibilité.",
+        estimateNotice: "Les jours fériés sont facturés au tarif normal du jour de la semaine. Estimation indicative, sous réserve de disponibilité.",
         estimateNoDates: 'Choisissez des dates valides pour calculer le tarif.',
         estimateInvalidDates: "La date de départ doit être postérieure à la date d'arrivée.",
         estimateWeekendMinimum: 'Un séjour incluant le week-end nécessite au moins 2 nuits.',
@@ -687,7 +687,7 @@
         balanceLabel: 'Balance due at check-in',
         securityDepositLabel: 'Refundable security deposit at check-in',
         arrivalTotalLabel: 'Due at check-in (balance + security deposit)',
-        estimateNotice: 'Weekend rates apply Friday through Sunday. Public holiday rates must be confirmed with the host. Estimate only; subject to availability.',
+        estimateNotice: 'Public holidays are charged at the normal rate for that day of the week. Estimate only; subject to availability.',
         estimateNoDates: 'Choose valid dates to calculate your rate.',
         estimateInvalidDates: 'Check-out must be after check-in.',
         estimateWeekendMinimum: 'Stays that include a weekend require at least 2 nights.',
@@ -1042,7 +1042,7 @@
         if (includeVideo) {
           msg += `\n• *Visite vidéo :* ${VIDEO_TOUR_URL}`;
         }
-        msg += `\n\nMerci de confirmer la disponibilité et l'estimation. Les tarifs des jours fériés sont à confirmer.`;
+        msg += `\n\nMerci de confirmer la disponibilité et l'estimation.`;
       } else {
         msg = `Hello! I would like to book the *Villa Yovokomé (3 bedrooms)* in Kpogan, Lomé directly.\n\n` +
               `• *Check-in:* ${checkin}\n` +
@@ -1060,7 +1060,7 @@
         if (includeVideo) {
           msg += `\n• *Video tour:* ${VIDEO_TOUR_URL}`;
         }
-        msg += `\n\nPlease confirm availability and this estimate. Public holiday rates must be confirmed.`;
+        msg += `\n\nPlease confirm availability and this estimate.`;
       }
 
       const waUrl = `https://wa.me/${primaryWhatsApp}?text=${encodeURIComponent(msg)}`;
