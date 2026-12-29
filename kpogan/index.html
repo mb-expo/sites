@@ -44,6 +44,8 @@
       }
     }
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./calendar-config.js"></script>
   <style>
     html {
       scroll-behavior: smooth;
@@ -302,6 +304,68 @@
         </div>
       </section>
 
+      <!-- Public availability calendar and host booking controls -->
+      <section id="availability" class="bg-white rounded-2xl p-4 shadow-md border border-ocean-100 scroll-mt-20">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900" data-i18n="calendarTitle">Disponibilités / Availability</h2>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="calendarSubtitle">Consultez les dates réservées et choisissez votre séjour.</p>
+          </div>
+          <span id="calendarConnectionBadge" class="shrink-0 rounded-lg bg-amber-50 border border-amber-200 px-2 py-1 text-[10px] font-bold text-amber-800" data-i18n="calendarSetupRequired">Configuration requise</span>
+        </div>
+        <p id="calendarStatus" class="mt-3 text-xs leading-relaxed text-slate-600" role="status" aria-live="polite"></p>
+        <div id="calendarContent" class="hidden">
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <button type="button" id="calendarPrevMonth" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-ocean-900 hover:bg-ocean-50" aria-label="Previous month">‹</button>
+            <h3 id="calendarMonthLabel" class="text-sm font-extrabold text-slate-900" aria-live="polite"></h3>
+            <button type="button" id="calendarNextMonth" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-ocean-900 hover:bg-ocean-50" aria-label="Next month">›</button>
+          </div>
+          <div id="calendarWeekdays" class="mt-3 grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-500"></div>
+          <div id="calendarGrid" class="mt-1 grid grid-cols-7 gap-1" role="grid" aria-label="Booking availability"></div>
+          <div class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[10px] font-medium text-slate-600">
+            <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-white border border-slate-300"></span><span data-i18n="calendarAvailable">Disponible</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-red-100 border border-red-200"></span><span data-i18n="calendarBooked">Réservé</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-ocean-100 border border-ocean-300"></span><span data-i18n="calendarSelected">Sélectionné</span></span>
+          </div>
+          <p class="mt-2 text-[10px] leading-relaxed text-slate-500" data-i18n="calendarCheckoutHint">Les dates réservées correspondent aux nuitées; un départ peut coïncider avec l'arrivée du prochain séjour.</p>
+        </div>
+
+        <details id="hostCalendarPanel" class="mt-4 border-t border-slate-200 pt-3">
+          <summary class="cursor-pointer text-xs font-bold text-ocean-900" data-i18n="hostCalendarTitle">Gestion hôte / Host calendar management</summary>
+          <div id="hostLoginSection" class="mt-3">
+            <p class="text-xs leading-relaxed text-slate-600 mb-2" data-i18n="hostCalendarHelp">Connectez-vous avec le compte hôte pour enregistrer les réservations confirmées. Elles seront alors bloquées sur le calendrier public.</p>
+            <form id="hostLoginForm" class="grid gap-2">
+              <label class="text-xs font-semibold text-slate-700" for="hostEmail" data-i18n="hostEmailLabel">Courriel hôte</label>
+              <input id="hostEmail" type="email" autocomplete="username" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
+              <label class="text-xs font-semibold text-slate-700" for="hostPassword" data-i18n="hostPasswordLabel">Mot de passe</label>
+              <input id="hostPassword" type="password" autocomplete="current-password" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
+              <button type="submit" class="rounded-lg bg-ocean-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-ocean-800" data-i18n="hostLoginButton">Connexion hôte</button>
+            </form>
+          </div>
+          <div id="hostManagementSection" class="hidden mt-3">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <p id="hostSignedInLabel" class="text-xs font-semibold text-slate-700"></p>
+              <button id="hostLogoutButton" type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50" data-i18n="hostLogoutButton">Déconnexion</button>
+            </div>
+            <form id="hostBookingForm" class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="hostCheckin" class="mb-1 block text-xs font-semibold text-slate-700" data-i18n="hostBookingCheckin">Arrivée</label>
+                <input id="hostCheckin" type="date" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-2.5 text-xs" />
+              </div>
+              <div>
+                <label for="hostCheckout" class="mb-1 block text-xs font-semibold text-slate-700" data-i18n="hostBookingCheckout">Départ</label>
+                <input id="hostCheckout" type="date" required class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-2.5 text-xs" />
+              </div>
+              <button type="submit" class="col-span-2 rounded-lg bg-palm-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-palm-700" data-i18n="hostAddBookingButton">Ajouter une réservation confirmée</button>
+            </form>
+            <h3 class="mt-4 text-xs font-extrabold text-slate-800" data-i18n="hostUpcomingTitle">Réservations à venir</h3>
+            <ul id="hostBookingsList" class="mt-2 space-y-2"></ul>
+          </div>
+          <p id="hostCalendarMessage" class="mt-2 text-xs leading-relaxed text-slate-600" role="status" aria-live="polite"></p>
+          <a id="calendarSetupLink" class="hidden mt-2 inline-block text-xs font-bold text-ocean-700 underline" href="https://github.com/mb-expo/sites/blob/main/kpogan/CALENDAR_SETUP.md" target="_blank" rel="noopener noreferrer" data-i18n="calendarSetupLink">Guide de configuration Supabase</a>
+        </details>
+      </section>
+
       <!-- Interactive rate calculator and WhatsApp reservation request -->
       <section id="booking" class="bg-white rounded-2xl p-4 shadow-md border border-ocean-100 scroll-mt-20">
         <div class="flex items-center justify-between gap-2 mb-3">
@@ -542,6 +606,50 @@
     const i18n = {
       fr: {
         headerSub: 'Kpogan, Lomé • Togo',
+        calendarTitle: 'Disponibilités',
+        calendarSubtitle: 'Consultez les dates réservées et choisissez votre séjour.',
+        calendarSetupRequired: 'Configuration requise',
+        calendarSetupLink: 'Guide de configuration Supabase',
+        calendarAvailable: 'Disponible',
+        calendarBooked: 'Réservé',
+        calendarSelected: 'Sélectionné',
+        calendarCheckoutHint: 'Les dates réservées correspondent aux nuitées; un départ peut coïncider avec l’arrivée du prochain séjour.',
+        calendarSetupMessage: 'Le calendrier partagé doit encore être configuré par l’hôte. Veuillez demander la disponibilité sur WhatsApp avant de confirmer votre réservation.',
+        calendarLoadingMessage: 'Chargement des disponibilités…',
+        calendarReadyMessage: 'Calendrier des réservations confirmées à jour.',
+        calendarLoadError: 'Impossible de charger le calendrier. Réessayez plus tard ou demandez la disponibilité sur WhatsApp.',
+        calendarRefreshError: 'Impossible de synchroniser le calendrier en direct. Les disponibilités seront actualisées automatiquement.',
+        calendarSelectedCheckin: 'Arrivée sélectionnée. Choisissez maintenant votre date de départ.',
+        calendarSelectedCheckout: 'Dates sélectionnées et disponibilité vérifiée.',
+        calendarBookedDateError: 'Cette date est déjà réservée. Choisissez une autre date d’arrivée.',
+        calendarBookedRangeError: 'Une ou plusieurs nuitées de cette période sont déjà réservées.',
+        calendarInvalidRangeError: 'Choisissez une date de départ postérieure à l’arrivée.',
+        calendarDateFieldError: 'Les dates sélectionnées sont déjà réservées.',
+        calendarMonthFormat: 'long',
+        hostCalendarTitle: 'Gestion du calendrier hôte',
+        hostCalendarHelp: 'Connectez-vous avec le compte hôte pour enregistrer les réservations confirmées. Elles seront alors bloquées sur le calendrier public.',
+        hostEmailLabel: 'Courriel hôte',
+        hostPasswordLabel: 'Mot de passe',
+        hostLoginButton: 'Connexion hôte',
+        hostLogoutButton: 'Déconnexion',
+        hostBookingCheckin: 'Arrivée',
+        hostBookingCheckout: 'Départ',
+        hostAddBookingButton: 'Ajouter une réservation confirmée',
+        hostUpcomingTitle: 'Réservations à venir',
+        hostLoginRequired: 'Connectez-vous pour gérer les réservations.',
+        hostLoginError: 'Connexion impossible. Vérifiez vos identifiants.',
+        hostBookingDateError: 'Choisissez des dates valides et futures.',
+        hostBookingConflict: 'Ces dates chevauchent une réservation existante.',
+        hostBookingSaveError: 'Impossible d’enregistrer la réservation. Réessayez.',
+        hostBookingLoadError: 'Impossible de charger les réservations à venir.',
+        hostBookingSaved: 'Réservation ajoutée au calendrier.',
+        hostBookingRemove: 'Libérer ces dates',
+        hostBookingRemoveConfirm: 'Supprimer cette réservation confirmée et libérer ces dates ?',
+        hostBookingRemoveError: 'Impossible de supprimer la réservation.',
+        hostBookingRemoved: 'Réservation supprimée.',
+        hostNoBookings: 'Aucune réservation à venir.',
+        hostLogoutError: 'Impossible de fermer la session hôte.',
+        calendarSupabaseLibraryError: 'Le service du calendrier ne s’est pas chargé. Actualisez la page ou demandez la disponibilité sur WhatsApp.',
         locationBadge: '200m du goudron • À quelques min de la plage',
         heroEyebrow: 'Maison de luxe • 3 Chambres',
         heroCardTitle: 'Posez vos valises comme à la maison',
@@ -601,6 +709,7 @@
         estimateNotice: "Les jours fériés sont facturés au tarif normal du jour de la semaine. Estimation indicative, sous réserve de disponibilité.",
         estimateNoDates: 'Choisissez des dates valides pour calculer le tarif.',
         estimateInvalidDates: "La date de départ doit être postérieure à la date d'arrivée.",
+        estimatePastDate: "La date d'arrivée ne peut pas être dans le passé.",
         estimateWeekendMinimum: 'Un séjour incluant le week-end nécessite au moins 2 nuits.',
         estimateInvalidPailloteDays: 'Indiquez au moins un jour de réception pour calculer l’option.',
         estimateStandardRate: 'Tarif standard : {weekdays} nuit(s) en semaine + {weekends} nuit(s) week-end',
@@ -631,6 +740,50 @@
       },
       en: {
         headerSub: 'Kpogan, Lomé • Togo',
+        calendarTitle: 'Availability',
+        calendarSubtitle: 'See booked dates and choose your stay.',
+        calendarSetupRequired: 'Setup required',
+        calendarSetupLink: 'Supabase setup guide',
+        calendarAvailable: 'Available',
+        calendarBooked: 'Booked',
+        calendarSelected: 'Selected',
+        calendarCheckoutHint: 'Booked dates represent overnight stays; checkout may fall on the next guest’s check-in date.',
+        calendarSetupMessage: 'The shared calendar still needs to be set up by the host. Please ask about availability on WhatsApp before confirming your reservation.',
+        calendarLoadingMessage: 'Loading availability…',
+        calendarReadyMessage: 'Calendar of confirmed bookings is up to date.',
+        calendarLoadError: 'Could not load the calendar. Try again later or ask about availability on WhatsApp.',
+        calendarRefreshError: 'Live calendar sync is unavailable. Availability will refresh automatically.',
+        calendarSelectedCheckin: 'Check-in selected. Now choose your check-out date.',
+        calendarSelectedCheckout: 'Dates selected and availability checked.',
+        calendarBookedDateError: 'This date is already booked. Choose a different check-in date.',
+        calendarBookedRangeError: 'One or more nights in this period are already booked.',
+        calendarInvalidRangeError: 'Choose a check-out date after check-in.',
+        calendarDateFieldError: 'The selected dates are already booked.',
+        calendarMonthFormat: 'long',
+        hostCalendarTitle: 'Host calendar management',
+        hostCalendarHelp: 'Sign in with the host account to add confirmed bookings. Added dates will be blocked on the public calendar.',
+        hostEmailLabel: 'Host email',
+        hostPasswordLabel: 'Password',
+        hostLoginButton: 'Host sign in',
+        hostLogoutButton: 'Sign out',
+        hostBookingCheckin: 'Check-in',
+        hostBookingCheckout: 'Check-out',
+        hostAddBookingButton: 'Add confirmed booking',
+        hostUpcomingTitle: 'Upcoming bookings',
+        hostLoginRequired: 'Sign in to manage bookings.',
+        hostLoginError: 'Could not sign in. Check your credentials.',
+        hostBookingDateError: 'Choose valid future dates.',
+        hostBookingConflict: 'These dates overlap an existing booking.',
+        hostBookingSaveError: 'Could not save the booking. Please try again.',
+        hostBookingLoadError: 'Could not load upcoming bookings.',
+        hostBookingSaved: 'Booking added to the calendar.',
+        hostBookingRemove: 'Release these dates',
+        hostBookingRemoveConfirm: 'Delete this confirmed booking and release these dates?',
+        hostBookingRemoveError: 'Could not remove the booking.',
+        hostBookingRemoved: 'Booking removed.',
+        hostNoBookings: 'No upcoming bookings.',
+        hostLogoutError: 'Could not sign out the host session.',
+        calendarSupabaseLibraryError: 'The calendar service did not load. Refresh the page or ask about availability on WhatsApp.',
         locationBadge: '200m from paved road • Minutes to the beach',
         heroEyebrow: 'Luxury Rental • 3 Bedrooms',
         heroCardTitle: 'Unpack and feel right at home',
@@ -690,6 +843,7 @@
         estimateNotice: 'Public holidays are charged at the normal rate for that day of the week. Estimate only; subject to availability.',
         estimateNoDates: 'Choose valid dates to calculate your rate.',
         estimateInvalidDates: 'Check-out must be after check-in.',
+        estimatePastDate: 'Check-in cannot be in the past.',
         estimateWeekendMinimum: 'Stays that include a weekend require at least 2 nights.',
         estimateInvalidPailloteDays: 'Enter at least one event day to calculate this add-on.',
         estimateStandardRate: 'Standard rate: {weekdays} weekday night(s) + {weekends} weekend night(s)',
@@ -753,11 +907,27 @@
       }
 
       updateBookingQuote();
+      if (calendarReady) renderAvailabilityCalendar();
+      if (calendarClient && !document.getElementById('hostManagementSection').classList.contains('hidden')) {
+        loadHostBookings();
+      }
     }
 
     // Default dates to upcoming Friday -> Sunday (2 nights)
+    function bookingTodayISO() {
+      const dateParts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Lome',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).formatToParts(new Date());
+      const parts = Object.fromEntries(dateParts.map((part) => [part.type, part.value]));
+      return `${parts.year}-${parts.month}-${parts.day}`;
+    }
+
     function initDefaultDates() {
-      const today = new Date();
+      const [todayYear, todayMonth, todayDay] = bookingTodayISO().split('-').map(Number);
+      const today = new Date(todayYear, todayMonth - 1, todayDay);
       const dayOfWeek = today.getDay(); // 0=Sun ... 5=Fri
       let daysUntilFriday = (5 - dayOfWeek + 7) % 7;
       if (daysUntilFriday === 0) daysUntilFriday = 7;
@@ -768,9 +938,17 @@
       const sunday = new Date(friday);
       sunday.setDate(friday.getDate() + 2);
 
-      const fmt = (d) => d.toISOString().split('T')[0];
-      document.getElementById('checkinDate').value = fmt(friday);
+      const fmt = (date) =>
+        `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      const checkinValue = fmt(friday);
+      document.getElementById('checkinDate').value = checkinValue;
       document.getElementById('checkoutDate').value = fmt(sunday);
+      document.getElementById('checkinDate').min = fmt(today);
+      document.getElementById('checkoutDate').min = fmt(today);
+      document.getElementById('hostCheckin').min = fmt(today);
+      document.getElementById('hostCheckout').min = fmt(today);
+      const [year, month] = checkinValue.split('-').map(Number);
+      calendarViewDate = new Date(Date.UTC(year, month - 1, 1));
     }
 
     function parseBookingDate(value) {
@@ -845,6 +1023,8 @@
       let error = '';
       if (!inVal || !outVal) error = i18n[currentLang].estimateNoDates;
       else if (!nights) error = i18n[currentLang].estimateInvalidDates;
+      else if (inVal < bookingTodayISO()) error = i18n[currentLang].estimatePastDate;
+      else if (calendarReady && isBookingRangeBooked(inVal, outVal)) error = i18n[currentLang].calendarDateFieldError;
       else if (weekendNights > 0 && nights < 2) error = i18n[currentLang].estimateWeekendMinimum;
       else if (!pailloteDaysValid) error = i18n[currentLang].estimateInvalidPailloteDays;
 
@@ -909,6 +1089,354 @@
       document.getElementById('arrivalTotal').textContent = quote.nights ? formatCFA(quote.arrivalTotal) : '—';
       estimateError.textContent = quote.error;
       estimateError.classList.toggle('hidden', !quote.error);
+    }
+
+    let calendarClient = null;
+    let calendarBookings = [];
+    let calendarReady = false;
+    let calendarViewDate = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1));
+
+    function isoDateFromUtc(date) {
+      return date.toISOString().slice(0, 10);
+    }
+
+    function isDateBooked(date) {
+      return calendarBookings.some((booking) => booking.check_in <= date && date < booking.check_out);
+    }
+
+    function isBookingRangeBooked(checkin, checkout) {
+      return calendarBookings.some((booking) => booking.check_in < checkout && booking.check_out > checkin);
+    }
+
+    function setCalendarMessage(key, isError = false) {
+      const status = document.getElementById('calendarStatus');
+      status.textContent = i18n[currentLang][key];
+      status.classList.toggle('text-red-700', isError);
+      status.classList.toggle('text-slate-600', !isError);
+    }
+
+    function renderAvailabilityCalendar() {
+      const dict = i18n[currentLang];
+      const monthLabel = document.getElementById('calendarMonthLabel');
+      const weekdayRow = document.getElementById('calendarWeekdays');
+      const calendarGrid = document.getElementById('calendarGrid');
+      const year = calendarViewDate.getUTCFullYear();
+      const month = calendarViewDate.getUTCMonth();
+      monthLabel.textContent = calendarViewDate.toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-US', {
+        month: dict.calendarMonthFormat,
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
+      document.getElementById('calendarPrevMonth').setAttribute(
+        'aria-label',
+        currentLang === 'fr' ? 'Mois précédent' : 'Previous month'
+      );
+      document.getElementById('calendarNextMonth').setAttribute(
+        'aria-label',
+        currentLang === 'fr' ? 'Mois suivant' : 'Next month'
+      );
+
+      weekdayRow.replaceChildren();
+      const weekdayFormatter = new Intl.DateTimeFormat(currentLang === 'fr' ? 'fr-FR' : 'en-US', {
+        weekday: 'short',
+        timeZone: 'UTC',
+      });
+      for (let index = 0; index < 7; index += 1) {
+        const weekday = document.createElement('span');
+        weekday.textContent = weekdayFormatter.format(new Date(Date.UTC(2024, 0, 1 + index)));
+        weekdayRow.appendChild(weekday);
+      }
+
+      calendarGrid.replaceChildren();
+      const firstDay = new Date(Date.UTC(year, month, 1));
+      const mondayFirstOffset = (firstDay.getUTCDay() + 6) % 7;
+      const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      const today = bookingTodayISO();
+      const checkin = document.getElementById('checkinDate').value;
+      const checkout = document.getElementById('checkoutDate').value;
+      const selectedRange = checkin && checkout && checkout > checkin;
+
+      for (let index = 0; index < mondayFirstOffset; index += 1) {
+        const spacer = document.createElement('span');
+        spacer.setAttribute('aria-hidden', 'true');
+        calendarGrid.appendChild(spacer);
+      }
+
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const booked = isDateBooked(date);
+        const inSelectedRange = selectedRange && checkin <= date && date < checkout;
+        const isCheckin = date === checkin;
+        const isCheckout = date === checkout;
+        const dayButton = document.createElement('button');
+        dayButton.type = 'button';
+        dayButton.textContent = String(day);
+        dayButton.setAttribute('role', 'gridcell');
+        dayButton.setAttribute(
+          'aria-label',
+          `${new Date(`${date}T00:00:00Z`).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-US', {
+            dateStyle: 'full',
+            timeZone: 'UTC',
+          })} — ${booked ? dict.calendarBooked : dict.calendarAvailable}`
+        );
+        dayButton.className = 'aspect-square rounded-lg border text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1';
+        if (booked) {
+          dayButton.classList.add('border-red-200', 'bg-red-100', 'text-red-800');
+        } else if (inSelectedRange || isCheckin || isCheckout) {
+          dayButton.classList.add('border-ocean-300', 'bg-ocean-100', 'text-ocean-950');
+        } else {
+          dayButton.classList.add('border-slate-200', 'bg-white', 'text-slate-700', 'hover:border-ocean-400', 'hover:bg-ocean-50');
+        }
+        if (isCheckin || isCheckout) dayButton.setAttribute('aria-pressed', 'true');
+        dayButton.disabled = date < today;
+        if (dayButton.disabled) dayButton.classList.add('cursor-not-allowed', 'opacity-40');
+        dayButton.addEventListener('click', () => selectCalendarDate(date));
+        calendarGrid.appendChild(dayButton);
+      }
+    }
+
+    function selectCalendarDate(date) {
+      const checkinInput = document.getElementById('checkinDate');
+      const checkoutInput = document.getElementById('checkoutDate');
+      if (!checkinInput.value || (checkinInput.value && checkoutInput.value)) {
+        if (isDateBooked(date)) {
+          setCalendarMessage('calendarBookedDateError', true);
+          return;
+        }
+        checkinInput.value = date;
+        checkoutInput.value = '';
+        checkoutInput.min = isoDateFromUtc(new Date(parseBookingDate(date) + 86400000));
+        setCalendarMessage('calendarSelectedCheckin');
+      } else if (date <= checkinInput.value) {
+        if (isDateBooked(date)) {
+          setCalendarMessage('calendarBookedDateError', true);
+          return;
+        }
+        checkinInput.value = date;
+        checkoutInput.value = '';
+        checkoutInput.min = isoDateFromUtc(new Date(parseBookingDate(date) + 86400000));
+        setCalendarMessage('calendarSelectedCheckin');
+      } else if (isBookingRangeBooked(checkinInput.value, date)) {
+        setCalendarMessage('calendarBookedRangeError', true);
+        return;
+      } else {
+        checkoutInput.value = date;
+        setCalendarMessage('calendarSelectedCheckout');
+      }
+      updateBookingQuote();
+      renderAvailabilityCalendar();
+    }
+
+    async function loadCalendarBookings() {
+      if (!calendarClient) return;
+      setCalendarMessage('calendarLoadingMessage');
+      const today = bookingTodayISO();
+      const { data, error } = await calendarClient
+        .from('villa_bookings')
+        .select('check_in,check_out')
+        .gte('check_out', today)
+        .order('check_in', { ascending: true });
+      if (error) {
+        calendarReady = false;
+        document.getElementById('calendarContent').classList.add('hidden');
+        document.getElementById('calendarConnectionBadge').textContent =
+          currentLang === 'fr' ? 'Erreur de connexion' : 'Connection error';
+        setCalendarMessage('calendarLoadError', true);
+        console.error('Unable to load confirmed booking dates:', error.message);
+        return;
+      }
+      calendarBookings = data || [];
+      calendarReady = true;
+      document.getElementById('calendarContent').classList.remove('hidden');
+      document.getElementById('calendarConnectionBadge').textContent =
+        currentLang === 'fr' ? 'À jour' : 'Live';
+      renderAvailabilityCalendar();
+      setCalendarMessage('calendarReadyMessage');
+      if (!document.getElementById('hostManagementSection').classList.contains('hidden')) {
+        await loadHostBookings();
+      }
+
+      updateBookingQuote();
+    }
+
+    async function loadHostBookings() {
+      const list = document.getElementById('hostBookingsList');
+      list.replaceChildren();
+      const today = bookingTodayISO();
+      const { data, error } = await calendarClient
+        .from('villa_bookings')
+        .select('check_in,check_out')
+        .gte('check_out', today)
+        .order('check_in', { ascending: true });
+      if (error) {
+        setHostCalendarMessage('hostBookingLoadError', true);
+        console.error('Unable to load host bookings:', error.message);
+        return;
+      }
+      if (!data.length) {
+        const emptyItem = document.createElement('li');
+        emptyItem.className = 'text-xs text-slate-500';
+        emptyItem.textContent = i18n[currentLang].hostNoBookings;
+        list.appendChild(emptyItem);
+        return;
+      }
+      data.forEach((booking) => {
+        const item = document.createElement('li');
+        item.className = 'flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2';
+        const dates = document.createElement('span');
+        dates.className = 'text-xs font-semibold text-slate-700';
+        dates.textContent = `${booking.check_in} → ${booking.check_out}`;
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'shrink-0 rounded-md border border-red-200 px-2 py-1.5 text-[10px] font-bold text-red-700 hover:bg-red-50';
+        removeButton.textContent = i18n[currentLang].hostBookingRemove;
+        removeButton.addEventListener('click', () => removeHostBooking(booking.check_in, booking.check_out));
+        item.append(dates, removeButton);
+        list.appendChild(item);
+      });
+    }
+
+    function setHostCalendarMessage(key, isError = false) {
+      const message = document.getElementById('hostCalendarMessage');
+      message.textContent = i18n[currentLang][key];
+      message.classList.toggle('text-red-700', isError);
+      message.classList.toggle('text-slate-600', !isError);
+    }
+
+    async function addHostBooking(event) {
+      event.preventDefault();
+      const checkIn = document.getElementById('hostCheckin').value;
+      const checkOut = document.getElementById('hostCheckout').value;
+      const today = bookingTodayISO();
+      if (!parseBookingDate(checkIn) || !parseBookingDate(checkOut) || checkIn < today || checkOut <= checkIn) {
+        setHostCalendarMessage('hostBookingDateError', true);
+        return;
+      }
+      if (isBookingRangeBooked(checkIn, checkOut)) {
+        setHostCalendarMessage('hostBookingConflict', true);
+        return;
+      }
+      const { error } = await calendarClient
+        .from('villa_bookings')
+        .insert({ check_in: checkIn, check_out: checkOut });
+      if (error) {
+        setHostCalendarMessage(
+          error.code === '23P01' ? 'hostBookingConflict' : 'hostBookingSaveError',
+          true
+        );
+        console.error('Unable to add confirmed booking:', error.message);
+        return;
+      }
+      document.getElementById('hostBookingForm').reset();
+      setHostCalendarMessage('hostBookingSaved');
+      await loadCalendarBookings();
+    }
+
+    async function removeHostBooking(checkIn, checkOut) {
+      if (!window.confirm(i18n[currentLang].hostBookingRemoveConfirm)) return;
+      const { error } = await calendarClient
+        .from('villa_bookings')
+        .delete()
+        .eq('check_in', checkIn)
+        .eq('check_out', checkOut);
+      if (error) {
+        setHostCalendarMessage('hostBookingRemoveError', true);
+        console.error('Unable to remove confirmed booking:', error.message);
+        return;
+      }
+      setHostCalendarMessage('hostBookingRemoved');
+      await loadCalendarBookings();
+    }
+
+    function initializeAvailabilityCalendar() {
+      document.getElementById('calendarPrevMonth').addEventListener('click', () => {
+        calendarViewDate = new Date(Date.UTC(calendarViewDate.getUTCFullYear(), calendarViewDate.getUTCMonth() - 1, 1));
+        renderAvailabilityCalendar();
+      });
+      document.getElementById('calendarNextMonth').addEventListener('click', () => {
+        calendarViewDate = new Date(Date.UTC(calendarViewDate.getUTCFullYear(), calendarViewDate.getUTCMonth() + 1, 1));
+        renderAvailabilityCalendar();
+      });
+      document.getElementById('hostLoginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        setHostCalendarMessage('calendarLoadingMessage');
+        const { error } = await calendarClient.auth.signInWithPassword({
+          email: document.getElementById('hostEmail').value.trim(),
+          password: document.getElementById('hostPassword').value,
+        });
+        if (error) {
+          setHostCalendarMessage('hostLoginError', true);
+          console.error('Host sign-in failed:', error.message);
+        } else {
+          document.getElementById('hostPassword').value = '';
+          setHostCalendarMessage('calendarReadyMessage');
+        }
+      });
+      document.getElementById('hostLogoutButton').addEventListener('click', async () => {
+        const { error } = await calendarClient.auth.signOut();
+        if (error) {
+          setHostCalendarMessage('hostLogoutError', true);
+          console.error('Host sign-out failed:', error.message);
+        }
+      });
+      document.getElementById('hostBookingForm').addEventListener('submit', addHostBooking);
+      document.getElementById('checkinDate').addEventListener('change', renderAvailabilityCalendar);
+      document.getElementById('checkoutDate').addEventListener('change', renderAvailabilityCalendar);
+
+      const config = window.VILLA_CALENDAR_CONFIG;
+      if (!config?.supabaseUrl || !config?.supabaseAnonKey) {
+        document.getElementById('hostLoginSection').classList.add('hidden');
+        document.getElementById('calendarSetupLink').classList.remove('hidden');
+        setCalendarMessage('calendarSetupMessage');
+        setHostCalendarMessage('calendarSetupMessage');
+        return;
+      }
+      if (!window.supabase?.createClient) {
+        document.getElementById('hostLoginSection').classList.add('hidden');
+        document.getElementById('calendarSetupLink').classList.remove('hidden');
+        setCalendarMessage('calendarSupabaseLibraryError', true);
+        return;
+      }
+
+      calendarClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+      calendarClient.auth.onAuthStateChange((_event, session) => {
+        const signedIn = Boolean(session?.user);
+        document.getElementById('hostLoginSection').classList.toggle('hidden', signedIn);
+        document.getElementById('hostManagementSection').classList.toggle('hidden', !signedIn);
+        document.getElementById('hostSignedInLabel').textContent = signedIn
+          ? session.user.email
+          : '';
+        if (signedIn) window.setTimeout(loadHostBookings, 0);
+        else setHostCalendarMessage('hostLoginRequired');
+      });
+      calendarClient.auth.getSession().then(({ data, error }) => {
+        if (error) {
+          setHostCalendarMessage('hostLoginError', true);
+          console.error('Unable to restore host session:', error.message);
+          return;
+        }
+        const session = data.session;
+        const signedIn = Boolean(session?.user);
+        document.getElementById('hostLoginSection').classList.toggle('hidden', signedIn);
+        document.getElementById('hostManagementSection').classList.toggle('hidden', !signedIn);
+        document.getElementById('hostSignedInLabel').textContent = signedIn ? session.user.email : '';
+        if (signedIn) loadHostBookings();
+        else setHostCalendarMessage('hostLoginRequired');
+      });
+
+      loadCalendarBookings();
+      calendarClient
+        .channel('villa-booking-availability')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'villa_bookings' }, () => {
+          loadCalendarBookings();
+        })
+        .subscribe((status) => {
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            console.warn('Live calendar updates are unavailable; refreshing availability periodically.');
+            setCalendarMessage('calendarRefreshError', true);
+          }
+        });
+      window.setInterval(loadCalendarBookings, 60000);
     }
 
     // Initialize video tour URL & error fallback
@@ -1118,6 +1646,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       initVideoTour();
       initDefaultDates();
+      initializeAvailabilityCalendar();
       ['checkinDate', 'checkoutDate', 'guestCount', 'includeVideoInQuote', 'paymentMethod', 'pailloteMode', 'pailloteDays'].forEach((id) => {
         document.getElementById(id)?.addEventListener('change', updateBookingQuote);
       });
