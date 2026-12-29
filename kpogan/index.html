@@ -45,7 +45,7 @@
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./calendar-config.js"></script>
+  <script src="./calendar-config.js?v=calendar-config-20261229"></script>
   <style>
     html {
       scroll-behavior: smooth;
@@ -1398,7 +1398,26 @@
         return;
       }
 
-      calendarClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+      let supabaseBaseUrl;
+      try {
+        supabaseBaseUrl = new URL(config.supabaseUrl).origin;
+      } catch (error) {
+        document.getElementById('calendarConnectionBadge').textContent =
+          currentLang === 'fr' ? 'URL invalide' : 'Invalid URL';
+        setCalendarMessage('calendarLoadError', true);
+        console.error('Invalid Supabase project URL in calendar-config.js:', error);
+        return;
+      }
+
+      try {
+        calendarClient = window.supabase.createClient(supabaseBaseUrl, config.supabaseAnonKey);
+      } catch (error) {
+        document.getElementById('calendarConnectionBadge').textContent =
+          currentLang === 'fr' ? 'Erreur de configuration' : 'Configuration error';
+        setCalendarMessage('calendarLoadError', true);
+        console.error('Unable to initialize Supabase calendar client:', error);
+        return;
+      }
       calendarClient.auth.onAuthStateChange((_event, session) => {
         const signedIn = Boolean(session?.user);
         document.getElementById('hostLoginSection').classList.toggle('hidden', signedIn);
