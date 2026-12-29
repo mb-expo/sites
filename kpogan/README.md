@@ -5,7 +5,7 @@ The site remains a static GitHub Pages page. GitHub Pages uses Jekyll to assembl
 ## File layout
 
 - `index.html` contains the document shell and the ordered include list.
-- `_includes/kpogan/` contains the reusable page sections: header, hero, video tour, amenities, calendar/admin, booking calculator, contacts, footer, sticky booking bar, and toast.
+- `../_includes/kpogan/` contains the reusable page sections: header, hero, video tour, amenities, calendar/admin, booking calculator, contacts, footer, sticky booking bar, and toast. Jekyll requires includes to be under the repository-root `_includes/` directory.
 - `assets/css/kpogan.css` contains page-specific CSS.
 - `assets/js/tailwind-config.js` configures the Tailwind CDN theme.
 - `assets/js/kpogan.js` contains page behavior, translations, booking calculations, and calendar integration.
