@@ -1,0 +1,25 @@
+    <!-- Top Header & FR/EN Language Toggle -->
+    <header class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-ocean-950/90 backdrop-blur-md text-white border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <!-- Simple House Icon / Logo Mark -->
+        <div class="w-10 h-10 rounded-xl overflow-hidden shadow-inner shrink-0">
+          <img src="images/front_of_the_house.JPG" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="leading-tight">
+          <p class="text-sm font-extrabold tracking-tight">Villa Yovokomé</p>
+          <p class="text-[11px] text-sand-200 font-medium" data-i18n="headerSub">Kpogan, Lomé • Togo</p>
+        </div>
+      </div>
+
+      <!-- Language Toggle Pill -->
+      <div class="flex items-center bg-white/10 rounded-full p-0.5 border border-white/15" role="group" aria-label="Language toggle">
+        <button id="btnLangFr" type="button" onclick="setLanguage('fr')"
+          class="px-2.5 py-1 text-xs font-bold rounded-full bg-white text-ocean-950 shadow-sm transition-all">
+          FR
+        </button>
+        <button id="btnLangEn" type="button" onclick="setLanguage('en')"
+          class="px-2.5 py-1 text-xs font-bold rounded-full text-white/80 hover:text-white transition-all">
+          EN
+        </button>
+      </div>
+    </header>

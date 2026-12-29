@@ -1,0 +1,70 @@
+      <!-- Direct Link-in-Bio Contacts -->
+      <section id="contacts" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 scroll-mt-20">
+        <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-2 h-5 rounded-full bg-ocean-600"></span>
+          <span data-i18n="contactsTitle">Contacts directs & Localisation</span>
+        </h2>
+
+        <div class="space-y-2.5">
+          <!-- Phone 1 -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500" data-i18n="contactPrimary">Ligne principale (WhatsApp & Appel)</p>
+              <p class="text-sm font-extrabold text-slate-900">+228 91 05 82 99</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="copyText('+22891058299', 'copyPhoneToast')"
+                class="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" title="Copy number" aria-label="Copy +228 91 05 82 99">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+              </button>
+              <a href="tel:+22891058299" class="p-2 rounded-lg bg-ocean-600 text-white hover:bg-ocean-700" title="Call" aria-label="Call +228 91 05 82 99">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Phone 2 -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500" data-i18n="contactSecondary">Ligne secondaire (WhatsApp & Appel)</p>
+              <p class="text-sm font-extrabold text-slate-900">+228 91 23 98 77</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="copyText('+22891239877', 'copyPhoneToast')"
+                class="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" title="Copy number" aria-label="Copy +228 91 23 98 77">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+              </button>
+              <a href="tel:+22891239877" class="p-2 rounded-lg bg-ocean-600 text-white hover:bg-ocean-700" title="Call" aria-label="Call +228 91 23 98 77">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Google Maps & Share Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <a href="https://www.google.com/maps/search/?api=1&query=Yovokome+Kpogan+Lome+Togo" target="_blank" rel="noopener noreferrer"
+              class="py-2.5 px-3 rounded-xl bg-ocean-50 hover:bg-ocean-100 border border-ocean-200 text-ocean-900 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-ocean-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.373-6-10a6 6 0 1112 0c0 4.627-6 10-6 10z"></path>
+                <circle cx="12" cy="11" r="2.5"></circle>
+              </svg>
+              <span data-i18n="btnMaps">Google Maps</span>
+            </a>
+            <button type="button" onclick="sharePage()"
+              class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+              </svg>
+              <span data-i18n="btnShare">Partager le lien</span>
+            </button>
+          </div>
+        </div>
+      </section>
